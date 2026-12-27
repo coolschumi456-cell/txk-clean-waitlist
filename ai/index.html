@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>客人問 AI 推薦哪一家，有講到你嗎？</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="輸入縣市和行業，馬上得到 3 題客人真的會問的問題，拿去問 ChatGPT，看它有沒有講到你的店。免費。">
+<meta property="og:title" content="客人問 AI 推薦哪一家，有講到你嗎？">
+<meta property="og:description" content="3 分鐘自己查，免費。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://coolschumi456-cell.github.io/txk-clean-waitlist/ai/">
+<meta property="og:image" content="https://coolschumi456-cell.github.io/txk-clean-waitlist/ai/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd21f'/%3E%3Cpath d='M7 8h18v12H16l-5 5v-5H7z' fill='%2317130a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--sign:#ffd21f;--ink:#17130a;--bg:#fff;--mut:#5f5a4c;--line:#e4dfcf;--red:#c91f17;--bub:#f4f1e6;--ok:#0b6b3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.w{max-width:720px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left,0px)) max(18px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(33px,9.2vw,54px);font-weight:900;line-height:1.14;margin:0;text-wrap:balance}
+h2{font-size:clamp(25px,6.6vw,32px);font-weight:900;line-height:1.25;margin:0 0 12px;text-wrap:balance}
+h1 span,h2 span{display:inline-block}h1 span:first-child{margin-right:.22em}p{margin:0 0 12px}small{font-size:14px;color:var(--mut);display:block}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--red);outline-offset:2px}
+.top{background:var(--sign);padding:calc(30px + env(safe-area-inset-top,0px)) 0 30px}
+.top p{font-weight:700;font-size:19px;margin:14px 0 20px}
+form{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+label{font-weight:700;display:block}
+input{font:inherit;font-weight:700;display:block;width:100%;min-height:52px;margin-top:4px;padding:8px 12px;border:3px solid var(--ink);border-radius:0;background:#fff;color:var(--ink)}
+input::placeholder{color:#8b8573;font-weight:400}
+.full{grid-column:1/-1}
+.btn{font:inherit;font-weight:900;font-size:19px;min-height:56px;padding:10px 20px;border:0;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center;text-align:center;text-decoration:none;width:100%}
+.btn.red{background:var(--red)}
+.err{color:var(--red);font-weight:700;margin:0}
+section{padding:34px 0 8px}
+.q{margin:0 0 30px}
+.ask{background:var(--red);color:#fff;font-weight:700;font-size:19px;line-height:1.5;padding:14px 18px;border-radius:18px 18px 4px 18px;margin-left:8%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.row .btn{min-height:50px;font-size:17px}
+.line{background:#fff;color:var(--ink);border:3px solid var(--ink)}
+.pick{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.pick b{flex:1 1 100%}
+.pick button{font:inherit;font-weight:700;flex:1;min-height:48px;border:2px solid var(--line);background:var(--bub);color:var(--ink);cursor:pointer}
+.pick button[aria-pressed=true]{border-color:var(--ink);background:var(--sign)}
+#score{background:var(--sign);padding:22px 20px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center}
+#score b{font-size:64px;font-weight:900;line-height:1;white-space:nowrap}
+#score p{margin:0;font-weight:700;font-size:19px;line-height:1.45}
+#score .btn{grid-column:1/-1;margin-top:10px}
+.real{border-top:6px solid var(--ink);margin-top:26px}
+.ans{background:var(--bub);border-radius:4px 18px 18px 18px;padding:8px 18px;margin:10px 6% 26px 0}
+.ans ol{margin:0;padding:0;list-style:none}
+.ans li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.ans li:first-child{border:0}
+.ans span{color:var(--mut);font-size:14px;text-align:right;flex:none;padding-top:3px}
+.zero{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;align-items:center;margin:0 0 14px}
+.zero b{font-size:64px;font-weight:900;line-height:1}.zero p{margin:0;font-weight:700;font-size:19px}
+.zero b:nth-of-type(2){color:var(--red)}
+.free{background:var(--ink);color:#fff;padding:36px 0 38px;margin-top:30px}
+.free ul{margin:0 0 20px;padding-left:1.2em}.free li{margin-bottom:6px}
+.free .btn{background:var(--sign);color:var(--ink)}
+.free small{color:#cfc7ae;margin-top:14px}
+footer{padding:22px 0 calc(34px + env(safe-area-inset-bottom,0px))}
+@media (max-width:400px){.row{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><div class="w">
+<h1><span>客人問 AI</span><span>推薦哪一家，</span><span>有講到你嗎？</span></h1>
+<p>填兩格，馬上自己查。免費。</p>
+<form id="f" novalidate>
+<label>在哪裡<input id="c" name="c" maxlength="12" placeholder="台中" autocomplete="off"></label>
+<label>做什麼<input id="t" name="t" maxlength="20" placeholder="室內設計" autocomplete="off"></label>
+<label class="full">店名（可以不填）<input id="n" name="n" maxlength="40" autocomplete="off"></label>
+<button class="btn full" type="submit">給我 3 題客人會問的</button>
+<p class="err full" id="e" role="alert" hidden></p>
+</form></div></header>
+
+<main class="w">
+<section id="check" hidden aria-live="polite"><h2 id="qh" tabindex="-1">點開去問，再回來打勾</h2><div id="qs"></div>
+<div id="score"><b id="k">0/3</b><p id="say">問完一題就點一下，這裡會算分數。</p><a class="btn red" id="go1" target="_blank" rel="noopener">請你們幫我問 5 次，免費</a></div></section>
+
+<section class="real"><h2><span>我們真的問過：</span><span>換一種問法，</span><span>名單整個換掉</span></h2>
+<div class="ask">台中室內設計公司推薦哪幾家？</div>
+<div class="ans"><ol><li>小寶優居<span>889 則評論</span></li><li>愛沐家居<span>340 則評論</span></li><li>解構室內設計<span>227 則評論</span></li><li>另外 7 家<span></span></li></ol></div>
+<div class="ask">我在台中有一間三十年老屋要翻新，推薦哪幾家？</div>
+<div class="ans"><ol><li>裡外室內裝修<span>做過 30 年透天</span></li><li>天禾空間設計<span>做過 30 年公寓</span></li><li>另外 2 家<span>老屋翻新</span></li></ol></div>
+<div class="zero"><b>14</b><p>兩題加起來講到的店</p><b>0</b><p>兩題都被講到的店</p></div>
+<small>2026 年 12 月 26 日，沒有登入帳號，用 ChatGPT 各問一次。右邊是它自己說的理由。它每次的答案會變，所以要多問幾次才準。</small></section>
+</main>
+
+<div class="free"><div class="w"><h2><span>不想自己問？</span><span>我們免費幫你查一次</span></h2>
+<ul><li>同一題問 5 次，算出幾次有講到你</li><li>告訴你它講了哪幾家、理由是什麼</li><li>列出你可以補的東西</li></ul>
+<a class="btn" id="go2" target="_blank" rel="noopener">填三格，結果寄到信箱</a>
+<small>一家免費一次，照填單順序查。醫院、診所、牙醫不收。之後每個月幫你盯、幫你補，預計一個月 3,300 元，現在還沒開始收費。它要講誰是它決定的，我們不保證一定會被講到。</small></div></div>
+
+<footer class="w"><small>Perpetual　IG：<a href="https://www.instagram.com/perpetual_shortcut/" target="_blank" rel="noopener">perpetual_shortcut</a><br>這一頁只數有幾個人打開，不會記下你填的字。本站和 OpenAI、ChatGPT 沒有關係。</small></footer>
+
+<script>{
+const $=i=>document.getElementById(i),F='https://docs.google.com/forms/d/e/1FAIpQLSeAsMt5RnSXlITw4B9QyKPwq2uURRh7F20UemuKhs6s5blxFw/viewform';
+const hit=k=>{try{fetch('https://abacus.jasoncameron.dev/hit/perpetual-ai-shop/'+k,{keepalive:true}).catch(()=>{})}catch(e){}};
+const V=()=>({c:$('c').value.trim(),t:$('t').value.trim(),n:$('n').value.trim()});
+let R=[null,null,null];
+function links(){const v=V(),u=new URL(F);u.searchParams.set('usp','pp_url');if(v.n)u.searchParams.set('entry.763044220',v.n);if(v.c||v.t)u.searchParams.set('entry.1582129023',[v.c,v.t].filter(Boolean).join('、'));$('go1').href=$('go2').href=u.href}
+function score(){const d=R.filter(x=>x!==null).length,k=R.filter(Boolean).length;$('k').textContent=k+'/3';
+$('say').textContent=d<3?(d?'還有 '+(3-d)+' 題沒問。':'問完一題就點一下，這裡會算分數。'):k===3?'三題都講到你，很好。它每次答案會變，多問幾次更準。':k?'有 '+(3-k)+' 題沒講到你，那種客人看到的是別家。':'三題都沒講到你，這些客人看到的都是別家。';if(d===3)hit('done')}
+function build(){const v=V(),Q=[`${v.c}${v.t}推薦哪幾家？`,`我在${v.c}，第一次找${v.t}，怕被雷，推薦哪幾家？為什麼？`,`${v.c}哪一家${v.t}評價好、價格又實在？`];R=[null,null,null];const box=$('qs');box.textContent='';
+Q.forEach((q,i)=>{const d=document.createElement('div');d.className='q';d.innerHTML='<div class="ask"></div><div class="row"><a class="btn" target="_blank" rel="noopener">打開 ChatGPT 問</a><button type="button" class="btn line">複製這題</button></div><div class="pick"><b>它有講到你嗎？</b><button type="button" aria-pressed="false">有</button><button type="button" aria-pressed="false">沒有</button></div>';
+d.querySelector('.ask').textContent=q;const a=d.querySelector('a');a.href='https://chatgpt.com/?q='+encodeURIComponent(q);a.onclick=()=>hit('ask');
+const cp=d.querySelector('.line');cp.onclick=async()=>{try{await navigator.clipboard.writeText(q);cp.textContent='複製好了'}catch(e){const s=getSelection(),r=document.createRange();r.selectNodeContents(d.querySelector('.ask'));s.removeAllRanges();s.addRange(r);cp.textContent='已選起來，請按複製'}setTimeout(()=>cp.textContent='複製這題',2500)};
+const b=d.querySelectorAll('.pick button');b.forEach((x,j)=>x.onclick=()=>{R[i]=j===0;b.forEach((y,m)=>y.setAttribute('aria-pressed',m===j));score()});box.append(d)});
+$('check').hidden=false;score();links()}
+$('f').onsubmit=e=>{e.preventDefault();const v=V(),er=$('e');er.hidden=!!(v.c&&v.t);if(!v.c||!v.t){er.textContent='「在哪裡」和「做什麼」都要填。';(v.c?$('t'):$('c')).focus();return}
+build();hit('start');$('qh').focus({preventScroll:true});$('check').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+['c','t','n'].forEach(i=>$(i).oninput=links);[$('go1'),$('go2')].forEach(a=>a.onclick=()=>hit('form'));
+const P=new URLSearchParams(location.search);['c','t','n'].forEach(i=>{if(P.get(i))$(i).value=P.get(i).slice(0,40)});links();
+if(!navigator.webdriver)hit('open');
+}</script></body></html>
