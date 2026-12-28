@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Is that a good number for an HVAC Short?</title>
+<meta name="description" content="Half of HVAC Shorts get under 190 views. 760 puts you in the top quarter. Only 2 of the 213 we counted passed 10,000. Type a view count, see where it stands, and save a one-page report for your client.">
+<meta property="og:title" content="Is that a good number for an HVAC Short?"><meta property="og:description" content="Half of HVAC Shorts get under 190 views. 760 puts you in the top quarter. Only 2 of the 213 we counted passed 10,000.">
+<meta property="og:image" content="https://coolschumi456-cell.github.io/txk-clean-waitlist/bench/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://coolschumi456-cell.github.io/txk-clean-waitlist/bench/hvac/"><link rel="icon" href="../../bench/icon.png">
+<style>
+@font-face{font-family:Archivo;src:url(../../odds/a.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--ink:#111;--hit:#00c853;font-family:Archivo,'PingFang TC','Noto Sans TC','Noto Sans CJK TC',system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{-webkit-text-size-adjust:100%}[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:#fff;font-size:18px;line-height:1.5}button,input,textarea,select{font:inherit;color:inherit}:focus-visible{outline:4px solid #2979ff;outline-offset:2px}
+main{max-width:760px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 70px max(18px,env(safe-area-inset-left))}
+.top{text-align:right}a.lk{color:inherit;display:inline-block}.lk{background:none;border:0;padding:8px 0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+h1{font-weight:850;font-stretch:78%;font-size:clamp(38px,11vw,76px);line-height:.98;letter-spacing:-.01em;margin:16px 0 22px;text-wrap:balance}
+h2{font-weight:850;font-stretch:80%;font-size:clamp(31px,8.4vw,46px);line-height:1.03;margin:62px 0 12px;text-wrap:balance}p{margin:0 0 14px;text-wrap:pretty}
+label{display:block;font-weight:700;margin:16px 0 6px}input,textarea,select{width:100%;min-height:58px;border:2px solid #111;border-radius:6px;padding:12px 14px;background:#fff}textarea{min-height:96px;resize:vertical;line-height:1.4}
+#views{font-weight:850;font-stretch:80%;font-size:34px;font-variant-numeric:tabular-nums}
+.big{font-weight:900;font-stretch:70%;font-size:clamp(120px,40vw,240px);line-height:.86;letter-spacing:-.02em;margin:26px 0 8px;font-variant-numeric:tabular-nums}
+.big+p{font-size:21px;font-weight:700;line-height:1.3}
+.tick{display:grid;grid-template-columns:repeat(50,1fr);gap:2px;margin:16px 0 16px}.tick i{height:19px;background:#dcdcdc}.tick i.on{background:var(--hit)}@media(min-width:760px){.tick{grid-template-columns:repeat(100,1fr)}.tick i{height:32px}}
+.go{display:inline-flex;align-items:center;justify-content:center;border:0;background:#111;color:#fff;font-weight:800;font-size:19px;min-height:60px;padding:10px 26px;border-radius:6px;cursor:pointer;line-height:1.2}.wide{width:100%;margin-top:16px}.alt{background:#fff;color:#111;box-shadow:inset 0 0 0 2px #111}
+.two{display:grid;gap:0 14px}@media(min-width:620px){.two{grid-template-columns:1fr 1fr}}
+canvas{display:block;width:100%;height:auto;margin:22px 0 0;border:1px solid #bbb}
+.hits{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:18px 0 12px}@media(min-width:620px){.hits{grid-template-columns:repeat(6,1fr)}}.hits a{position:relative;aspect-ratio:9/16;background:#222;overflow:hidden;color:#fff;text-decoration:none}.hits img{width:100%;height:100%;object-fit:cover;filter:brightness(.72)}.hits b{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-weight:900;font-stretch:72%;font-size:23px;line-height:1}
+.note{font-size:15px;color:#555}.say{font-weight:700;min-height:1.6em;margin-top:12px}.btns{display:flex;gap:10px}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><button class="lk" id="lang">中文</button></div>
+ <h1 data-t="h1">Is that a good number for an HVAC Short?</h1>
+ <label for="ind" data-t="li">Industry</label><select id="ind"><option value="dental">Dental</option><option value="hvac" selected>HVAC</option><option value="roofing">Roofing</option></select>
+ <label for="views" data-t="lv">Views on the Short</label><input id="views" inputmode="numeric" value="800" autocomplete="off">
+ <div class="big" id="pc" aria-live="polite"></div><p id="pt"></p>
+ <div class="tick" id="tick" aria-hidden="true"></div>
+ <p data-t="fact">Half of HVAC Shorts get under 190 views. 760 puts you in the top quarter. Only 2 of the 213 we counted passed 10,000.</p>
+ <h2 data-t="h2">Put it on one page for your client</h2>
+ <p data-t="p2">Type the names and the view counts. The page fills in below, with your agency on it and not us.</p>
+ <div class="two"><div><label for="client" data-t="lc">Client</label><input id="client" maxlength="42" value="Your Client"></div><div><label for="agency" data-t="la">Your agency</label><input id="agency" maxlength="42" value="Your Agency"></div></div>
+ <label for="list" data-t="ll">Views on each Short this month</label><textarea id="list" inputmode="text">820, 1450, 310, 96, 2100</textarea>
+ <canvas id="page" width="1240" height="1754" role="img" aria-label="One-page report"></canvas>
+ <button class="go wide" id="save" data-t="save">Save the page</button>
+ <div ><h2 data-t="h3">The 2 that passed 10,000</h2>
+ <div class="hits" id="hits"></div></div>
+ <p hidden data-t="p3">Jokes, patient stories, offers and treatment explainers are all in there. Inside a single clinic's account, the type of video barely moved the views.</p>
+ <h2 data-t="h4">Can't find your client's industry?</h2>
+ <p data-t="p4">Tell us which one. We count it, flops included, and send you the same page. The first one is free.</p>
+ <form id="f"><label for="niche" data-t="ln">Industry</label><input id="niche" required maxlength="60" autocomplete="off"><label for="mail" data-t="lm">Email</label><input id="mail" type="email" required autocomplete="email"><button class="go wide" data-t="send">Count it for me</button></form>
+ <p class="say" id="say" role="status"></p>
+ <div id="pay" hidden><p data-t="pay">After the first one it would be US$50 a month: every client, every industry, recounted weekly. Would you pay that?</p><div class="btns"><button class="go" data-p="yes" data-t="yes">Yes</button><button class="go alt" data-p="no" data-t="no">No</button></div></div>
+ <p class="note" style="margin-top:50px" data-t="note">How we counted: 213 Shorts from 42 HVAC accounts, each Short between 7 days and a year old, read from public YouTube pages on 28 December 2026. Accounts were drawn at random from search results, so the ones that never show up in search are missing and the real numbers may be lower. YouTube only, not Reels or TikTok. Not affiliated with YouTube.</p>
+ <p style="margin-top:24px"><a class="lk" href="../../bench/all/" data-t="all">Compare all 3 industries</a></p>
+</main>
+
+<script type="application/json" id="d">{"k":"hvac","en":"HVAC","zh":"冷氣空調","a":"an","n":213,"acc":42,"med":190,"q3":760,"hits":2,"day":"28 December 2026","V":[0,0,0,0,0,1,1,1,2,2,3,4,4,5,5,5,6,6,7,7,8,9,10,11,11,13,17,18,18,20,22,25,27,28,28,29,29,31,32,34,35,36,37,37,40,40,41,41,41,44,45,46,46,46,47,58,58,60,61,61,61,62,63,64,66,67,67,69,70,70,70,75,76,76,78,81,81,83,85,91,91,92,97,100,103,105,108,109,110,112,121,123,125,127,128,141,150,156,162,169,177,181,181,186,187,190,190,197,198,204,206,208,211,220,222,225,227,230,233,234,236,240,246,249,265,270,271,274,281,291,293,293,297,301,316,322,328,341,351,373,411,411,411,413,422,432,460,488,496,555,573,595,611,620,625,630,653,714,736,761,796,915,915,977,1023,1028,1153,1185,1191,1254,1258,1279,1286,1287,1287,1295,1301,1332,1362,1366,1369,1379,1438,1440,1478,1607,1812,1835,1911,2379,2411,2424,2569,2610,2712,2800,3012,3033,3183,3402,3457,3498,3567,4352,5022,5062,5101,8680,8842,9107,9700,14201,17517],"H":[["oyVa5SMocs0",17517,"Tube Processing","No-Split Aluminum Tube Flaring for Air Conditioners"],["DCjSgxjbpFM",14201,"Tube Processing","Wrinkle-Free Copper Tube Bending for Boiler Coils"]]}</script>
+<script type="module" src="../../bench/bench.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Typical YouTube Shorts views in 3 industries</title>
+<meta name="description" content="We counted 1,468 Shorts from 226 business accounts, flops included. See what a typical Short gets in each industry.">
+<meta property="og:title" content="Typical YouTube Shorts views in 3 industries"><meta property="og:description" content="1,468 Shorts counted, flops included.">
+<meta property="og:image" content="https://coolschumi456-cell.github.io/txk-clean-waitlist/bench/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://coolschumi456-cell.github.io/txk-clean-waitlist/bench/all/"><link rel="icon" href="../icon.png">
+<style>
+@font-face{font-family:Archivo;src:url(../../odds/a.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{-webkit-text-size-adjust:100%}
+body{margin:0;color:#111;background:#fff;font:18px/1.5 Archivo,'PingFang TC','Noto Sans TC','Noto Sans CJK TC',system-ui,sans-serif}:focus-visible{outline:4px solid #2979ff;outline-offset:2px}
+main{max-width:760px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 70px max(18px,env(safe-area-inset-left))}
+.top{text-align:right}.lk{background:none;border:0;font:inherit;padding:8px 0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+h1{font-weight:850;font-stretch:78%;font-size:clamp(40px,11.4vw,78px);line-height:.98;letter-spacing:-.01em;margin:16px 0 18px;text-wrap:balance}p{margin:0 0 14px;text-wrap:pretty}
+.r{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:baseline;color:inherit;text-decoration:none;padding:11px 0 10px;border-top:1px solid #cfcfcf;font-weight:700;line-height:1.2}.r b{font-weight:900;font-stretch:75%;font-size:26px;line-height:1;font-variant-numeric:tabular-nums}.r i{grid-column:1/-1;height:9px;background:#00c853;margin-top:4px}.r:hover span{text-decoration:underline;text-underline-offset:4px}
+#list{margin-top:26px}.note{font-size:15px;color:#555;margin-top:34px}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><button class="lk" id="lang">中文</button></div>
+ <h1 data-t="h1">What a typical Short gets, by industry</h1>
+ <p data-t="p">The middle Short when you line them all up by views. Tap an industry to check your own number.</p>
+ <div id="list"><a class="r" href="../dental/"><span>Dental</span><b>200</b><i style="width:100.0%"></i></a><a class="r" href="../hvac/"><span>HVAC</span><b>190</b><i style="width:95.0%"></i></a><a class="r" href="../roofing/"><span>Roofing</span><b>150</b><i style="width:75.0%"></i></a></div>
+ <p class="note" data-t="note">1,468 Shorts from 226 business accounts in 3 industries, each Short between 7 days and a year old, read from public YouTube pages in December 2026. Accounts were drawn at random from search results. YouTube only, not Reels or TikTok. Not affiliated with YouTube.</p>
+</main>
+<script type="module">
+import { L } from '../list.js';
+const zh = (() => { try { if (localStorage.odds_lang) return localStorage.odds_lang === 'zh'; } catch (e) {} return /^zh/i.test(navigator.language || ''); })(), $ = i => document.getElementById(i);
+if (zh) { document.documentElement.lang = 'zh-Hant'; $('lang').textContent = 'English'; const Z = { h1: '每個行業的短片，一般有多少人看', p: '把同行的短片照觀看數排好，正中間那一支的數字。點一個行業，看你的數字算好嗎。', note: '3 個行業、226 個商家帳號、1,468 支短片，每支上架 7 天到 1 年，2026 年 12 月從 YouTube 公開頁面讀的。帳號從搜尋結果隨機抽。只有 YouTube，不含 IG 和 TikTok。本站和 YouTube 無關。' }; document.title = Z.h1; document.querySelectorAll('[data-t]').forEach(e => { e.textContent = Z[e.dataset.t]; }); document.querySelectorAll('.r').forEach(a => { const r = L.find(x => a.getAttribute('href') === '../' + x[0] + '/'); if (r) a.firstElementChild.textContent = r[2]; }); }
+$('lang').onclick = () => { try { localStorage.odds_lang = zh ? 'en' : 'zh'; } catch (e) {} location.reload(); };
+try { if (!localStorage.shh_me && /github\.io$/.test(location.hostname)) fetch('https://abacus.jasoncameron.dev/hit/bench-stats/open_all', { keepalive: true }).catch(() => {}); } catch (e) {}
+</script>
+</body>
+</html>
