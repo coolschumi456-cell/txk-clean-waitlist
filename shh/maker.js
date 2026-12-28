@@ -28,6 +28,7 @@ const ROTN = zh ? { '4on4off': '做四休四（夜班）', '223': '二二三（�
 
 let st = { k: 'night', s: DEF.night[0], e: DEF.night[1], again: '1', slept: 'little', c: 30, n: '' };
 try { st = Object.assign(st, JSON.parse(localStorage.shh || '{}')); } catch (e) {}
+const Q = new URLSearchParams(location.search); if (!st.key && DEF[Q.get('k')]) { st.k = Q.get('k'); [st.s, st.e] = DEF[st.k]; if (st.k === 'full') st.again = ''; for (const f of ['s', 'e']) if (/^\d\d:\d\d$/.test(Q.get(f) || '')) st[f] = Q.get(f); }
 const save = () => { try { localStorage.shh = JSON.stringify(st); } catch (e) {} };
 let P;
 
