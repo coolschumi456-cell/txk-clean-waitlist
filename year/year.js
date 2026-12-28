@@ -7,7 +7,7 @@ const num = s => { const m = String(s).trim().toLowerCase().replace(/[,\s]/g, ''
 const C = [['#ff4b1f', '#111'], ['#00c853', '#111'], ['#ffd400', '#111'], ['#2447ff', '#fff'], ['#111', '#fff']]; let k = 0;
 $('sw').replaceChildren(...C.map(([bg], i) => { const b = document.createElement('button'); b.type = 'button'; b.style.background = bg; b.setAttribute('aria-label', ['Orange', 'Green', 'Yellow', 'Blue', 'Black'][i]); b.setAttribute('aria-pressed', i === k); b.onclick = () => { k = i; [...$('sw').children].forEach((c, j) => c.setAttribute('aria-pressed', j === i)); draw(); }; return b; }));
 const people = v => { const q = (x, a, b) => { const r = x < 10 ? Math.round(x * 10) / 10 : Math.round(x); return zh ? b.replace('#', f(r)) : a.replace('#', f(r)).replace(/s\b(?=\.$)/, r === 1 ? '' : 's'); };
-  return v >= 19500 ? q(v / 19500, 'Enough people to fill Madison Square Garden # times.', '每次觀看算一個人，可以坐滿麥迪遜花園廣場 # 次。') : v >= 400 ? q(v / 400, 'Enough people to fill # jumbo jets.', '每次觀看算一個人，可以坐滿 # 架大型客機。') : ''; };
+  return v >= 19500 ? q(v / 19500, 'That many people would fill Madison Square Garden # times.', '每次觀看算一個人，可以坐滿麥迪遜花園廣場 # 次。') : v >= 400 ? q(v / 400, 'That many people would fill # jumbo jets.', '每次觀看算一個人，可以坐滿 # 架大型客機。') : ''; };
 function draw() {
   const c = $('c'), x = c.getContext('2d'), W = 1080, H = 1350, M = 76, I = W - 2 * M, [bg, ink] = C[k];
   const F = (w, s, st) => { x.font = `${w} ${s}px Archivo, 'PingFang TC', 'Noto Sans TC', 'Noto Sans CJK TC', sans-serif`; try { x.fontStretch = st <= 65 ? 'extra-condensed' : st <= 78 ? 'condensed' : st <= 90 ? 'semi-condensed' : 'normal'; } catch (e) {} };
