@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Find the dead seconds in your Short</title>
+<meta name="description" content="Pick a video. See every second where nothing moves and nothing is heard, then cut them out. Free, no sign-up, and the video never leaves your phone.">
+<meta property="og:title" content="Find the dead seconds in your Short"><meta property="og:description" content="Pick a video, see the seconds where nothing happens, cut them out. Nothing is uploaded.">
+<meta property="og:image" content="https://coolschumi456-cell.github.io/txk-clean-waitlist/cut/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://coolschumi456-cell.github.io/txk-clean-waitlist/cut/">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<style>
+@font-face{font-family:Archivo;src:url(../odds/a.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--ink:#111;--hit:#00c853;font-family:Archivo,'PingFang TC','Noto Sans TC','Noto Sans CJK TC',system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{-webkit-text-size-adjust:100%}[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:#fff;font-size:18px;line-height:1.5}button,input{font:inherit;color:inherit}:focus-visible{outline:4px solid #2979ff;outline-offset:3px}
+main{max-width:760px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 70px max(18px,env(safe-area-inset-left))}
+.top{display:flex;justify-content:space-between;gap:16px}.lk{background:none;border:0;padding:8px 0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;color:inherit;text-align:left}
+h1{font-weight:850;font-stretch:78%;font-size:clamp(42px,12.6vw,86px);line-height:.98;letter-spacing:-.01em;margin:22px 0 20px;text-wrap:balance}
+h2{font-weight:850;font-stretch:80%;font-size:clamp(31px,8.4vw,46px);line-height:1.03;margin:60px 0 12px;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;margin:26px 0 4px}p{margin:0 0 14px;text-wrap:pretty}
+.go{display:block;width:100%;border:0;background:#111;color:#fff;font-weight:800;font-size:21px;min-height:66px;padding:10px 24px;border-radius:6px;cursor:pointer;text-align:center;text-decoration:none;line-height:1.25}
+a.go{display:flex;align-items:center;justify-content:center}.go[disabled]{background:#767676;cursor:default}
+.own{margin:12px 0 0;font-size:17px;color:#444}
+.big{font-weight:900;font-stretch:70%;font-size:clamp(104px,34vw,220px);line-height:.86;letter-spacing:-.02em;margin:14px 0 8px;font-variant-numeric:tabular-nums}.big small{font-size:.42em;letter-spacing:0;margin-left:.06em}
+canvas#sheet,.pre{display:block;width:100%;height:auto;margin:22px 0 10px}.cap{font-size:16px;color:#444}
+.bar{height:8px;background:#dcdcdc;margin:26px 0 10px}.bar i{display:block;height:100%;width:0;background:#111}
+.pace{margin:22px 0 0}.pace div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700;font-size:18px;line-height:1.25;margin:18px 0 7px}.pace b{font-weight:900;font-stretch:75%;font-size:29px;white-space:nowrap;line-height:1}
+.pace p{display:flex;gap:4px;height:34px;margin:0;overflow:hidden}.pace p i{background:#111;flex:0 0 auto;min-width:2px}.pace .h i{background:var(--hit)}.pace .f i{background:#b9b9b9}
+video{display:block;width:min(100%,300px);background:#000;margin:18px 0 14px}.note{font-size:15px;color:#555}.err{font-weight:700}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><button class="lk" id="again" data-t="again" hidden>Pick another video</button><span id="sp"></span><button class="lk" id="lang">中文</button></div>
+ <section id="ask">
+  <h1 data-t="h1">Find the dead seconds in your Short.</h1>
+  <button class="go" id="pick" data-t="pick">Pick a video</button>
+  <input type="file" id="file" accept="video/*" hidden>
+  <p class="own"><span data-t="safe">It stays on your phone. Nothing is uploaded.</span></p>
+  <img class="pre" src="pre.jpg" width="1404" height="616" alt="A Short laid out second by second. The seconds where nothing moves or sounds are faded and struck through.">
+  <p class="cap" data-t="precap">Our own robot fight before we edited it, one frame per second. Struck through: nothing moves, nothing is heard.</p>
+  <button class="lk" id="demo" data-t="demo">Try it on this one</button>
+  <p class="err" id="err" role="alert"></p>
+ </section>
+ <section id="work" hidden><h1 data-t="work">Looking for dead seconds</h1><div class="bar"><i id="pb"></i></div><p class="cap" id="pt"></p></section>
+ <section id="res" hidden>
+  <div class="big" id="n"></div><p id="nt"></p>
+  <canvas id="sheet"></canvas><p class="cap" id="cap"></p>
+  <button class="go" id="cut"></button>
+  <div id="out" hidden><video id="v" controls playsinline></video><button class="go" id="save"></button></div>
+  <p class="err" id="err2" role="alert"></p>
+  <h2 data-t="h2">How long until the picture changes?</h2>
+  <div class="pace" id="pace"></div>
+  <p id="wait" style="margin-top:22px"></p>
+  <p class="note" data-t="note">We measured 301 public videos under 3 minutes in December 2026: 121 that passed 10,000 views, and 180 from accounts that have never passed it. Animation, shop tips and English lessons. It held for the first two, not for English lessons. A difference, not a promise.</p>
+  <h2 data-t="odds">Is the idea worth filming?</h2><p data-t="oddsp">Some kinds of Shorts pass 10,000 views half the time. Some almost never do. Guess which, then see the count.</p>
+  <a class="go" id="toodds" href="../odds/" data-t="oddsb">Play Which one blew up?</a>
+ </section>
+ <section id="faq">
+  <h2 data-t="q0">Questions</h2>
+  <h3 data-t="q1">What counts as a dead second?</h3><p data-t="a1">At least 0.4 seconds where the picture barely moves and the sound drops away. A quiet moment with movement stays in, and so does a still picture with someone talking.</p>
+  <h3 data-t="q2">What does it do to my video?</h3><p data-t="a2">It takes those parts out and joins the rest. The sound is copied as it is. The picture is saved again at close to the original quality.</p>
+  <h3 data-t="q3">What works?</h3><p data-t="a3">MP4 and MOV up to 3 minutes, in a recent version of Chrome, Edge or Safari. If your browser can't save video, you still get the times to cut.</p>
+ </section>
+</main>
+<script type="module" src="cut.js"></script>
+</body>
+</html>
