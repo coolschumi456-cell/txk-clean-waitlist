@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shh… someone's asleep</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Shh… someone's asleep">
+<meta property="og:description" content="Open to see until when.">
+<meta property="og:image" content="https://coolschumi456-cell.github.io/txk-clean-waitlist/shh/og-s.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png"><link rel="apple-touch-icon" href="../icon.png">
+<link rel="stylesheet" href="../app.css">
+<style>
+body{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(28px,env(safe-area-inset-top)) 20px max(22px,env(safe-area-inset-bottom));transition:background .5s}
+body.asleep{background:#4A4290}body.soon{background:#F7C1AE}body.awake,body.none{background:#FFE39A}
+.door{width:min(350px,84vw);margin:auto}.sign{padding:122px 24px 36px}.sign .big{font-size:88px}.sign .til{font-size:37px}
+.sign.zh .big{font-size:74px}
+.cta{margin-top:26px;text-align:center}body.asleep .cta{color:#fff}.cta p{margin:0 0 10px}
+</style>
+</head>
+<body class="none">
+<div class="door"><div class="knob"></div><div class="sign none" id="sign" role="status"></div></div>
+<div class="cta" id="cta"><p id="q"></p><a class="btn sun" id="a" href="../?ref=sign"></a></div>
+<script src="../core.js"></script>
+<script>
+(() => {
+const S = Shh, H = new URLSearchParams(location.hash.slice(1)), zh = (H.get('l') || (H.has('k') ? 'en' : S.lang)) === 'zh', n = (H.get('n') || '').slice(0, 24), m = (H.get('m') || '').slice(0, 60), k = /^[a-z0-9]{6,40}$/.test(H.get('k') || '') ? H.get('k') : '';
+const clock = t => new Intl.DateTimeFormat(zh ? 'zh-TW' : 'en-US', zh ? { hour: '2-digit', minute: '2-digit', hour12: false } : { hour: 'numeric', minute: '2-digit' }).format(t);
+let v = +H.get('v') || 0, rot = null, last = '';
+const r = (H.get('r') || '').split('_'); if (r.length === 5 && /^[NDFEo]{2,40}$/.test(r[1])) rot = { d: r[0], p: r[1], s: r[2], e: r[3], c: +r[4] || 0 };
+document.documentElement.lang = zh ? 'zh-Hant' : 'en';
+document.getElementById('q').textContent = zh ? '你也輪班？' : 'Work shifts too?'; document.getElementById('a').textContent = zh ? '免費做一塊自己的門牌' : 'Hang your own sign, free';
+document.getElementById('a').onclick = () => S.hit('sign_cta'); if (H.get('w')) document.getElementById('cta').hidden = true;
+const span = ms => { const x = Math.max(1, Math.round(ms / 6e4)), h = Math.floor(x / 60), q = x % 60; return zh ? (h ? h + ' 小時 ' : '') + (q ? q + ' 分' : '') : (h ? h + ' h ' : '') + (q ? q + ' min' : ''); };
+function win(now) {
+  const one = S.unpack(v), all = [];
+  if (rot) { const w = S.rotWindows(rot, now); w.forEach(x => { if (!(one && one[0] < x[1] && one[1] > x[0]) && !(v === 1 && now >= x[0] && now < x[1])) all.push(x); }); }
+  if (one) all.push(one); all.sort((a, b) => a[0] - b[0]);
+  return all.find(x => now >= x[0] && now < x[1]) || all.find(x => x[0] > now && x[0] - now < 16 * S.H) || all.filter(x => x[1] <= now && now - x[1] < 16 * S.H).pop() || null;
+}
+function draw() {
+  const now = Date.now(), w = v === 1 && !rot ? null : win(now), nm = n || (zh ? '這個人' : 'Someone');
+  const state = v === 1 && (!w || now < w[0] || now >= w[1]) ? (w && w[0] > now ? 'soon' : 'awake') : !w ? 'none' : now < w[0] ? 'soon' : now < w[1] ? 'asleep' : 'awake';
+  const t = { asleep: [zh ? nm + '在睡覺' : nm + ' is asleep', zh ? '噓' : 'Shh', w && (zh ? '睡到 ' : 'until ') + clock(w[1]), (m || (zh ? '能等的事，等起床再說。' : 'If it can wait, let it wait.')) + '\n' + (w ? (zh ? '還有 ' + span(w[1] - now) : span(w[1] - now) + ' to go') : '')],
+    soon: [zh ? nm + '還沒睡' : nm + " isn't asleep yet", zh ? '快了' : 'Soon', w && clock(w[0]) + ' – ' + clock(w[1]), zh ? '要講話趁現在。' : 'Now is a good time to talk.'],
+    awake: [zh ? nm + '醒著' : nm + ' is up', zh ? '敲吧' : 'Knock', zh ? '可以敲門了' : 'away', zh ? '現在找他沒問題。' : "It's fine to call or come in."],
+    none: [zh ? '這塊門牌' : 'This sign', zh ? '空的' : 'Blank', '', zh ? '現在沒有掛睡眠時間。' : 'No sleep hours are up right now.'] }[state];
+  const key = state + t.join('|'); if (key === last) return; const first = !last; last = key;
+  const el = document.getElementById('sign'); el.className = 'sign ' + state + (zh ? ' zh' : '') + (first ? ' swing' : ''); document.body.className = state;
+  el.innerHTML = S.face(state === 'none' ? 'awake' : state) + '<div class="who"></div><p class="big"></p><p class="til"></p><p class="sub" style="white-space:pre-line"></p>';
+  ['.who', '.big', '.til', '.sub'].forEach((c, i) => { el.querySelector(c).textContent = t[i] || ''; });
+  document.title = state === 'asleep' ? (zh ? '噓，' : 'Shh ') + t[2] : t[0];
+}
+async function pull() { if (!k || document.hidden) return; try { v = +(await S.get(k)) || v; draw(); } catch (e) {} }
+draw(); pull(); setInterval(draw, 15000); setInterval(pull, 45000); document.addEventListener('visibilitychange', pull); S.hit('view');
+})();
+</script>
+</body>
+</html>

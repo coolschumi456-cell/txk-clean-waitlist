@@ -1,0 +1,26 @@
+@font-face{font-family:'Bricolage Grotesque';src:url(bg.woff2) format('woff2');font-weight:200 800;font-display:swap}
+:root{--ink:#241F4A;--wall:#E9E6F7;--paper:#F7F5FF;--night:#2F2869;--moon:#D9D1FF;--sun:#FFC22E;--dusk:#F08A6C;--brass:#C79A3B;--line:#C9C3E6;
+ font-family:'Bricolage Grotesque','PingFang TC','Noto Sans TC','Noto Sans CJK TC','Microsoft JhengHei',system-ui,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wall);color:var(--ink);font-size:17px;line-height:1.55}
+button,input,select{font:inherit;color:inherit}a{color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--dusk);outline-offset:3px}
+/* the sign */
+.door{position:relative;width:min(300px,76vw);margin:0 auto;padding-top:34px}
+.knob{position:absolute;top:0;left:50%;width:84px;height:84px;margin-left:-42px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#F5DB9A 0 12%,var(--brass) 48%,#8C6620 100%);z-index:2}
+.sign{position:relative;color:var(--moon);background:var(--night);border-radius:34px;padding:118px 22px 28px;text-align:center;transform-origin:50% 42px;transition:background .5s,color .5s;
+ -webkit-mask:radial-gradient(circle 50px at 50% 42px,#0000 98%,#000);mask:radial-gradient(circle 50px at 50% 42px,#0000 98%,#000)}
+.sign.soon{background:var(--dusk);color:var(--ink)}.sign.awake,.sign.none{background:var(--sun);color:var(--ink)}
+.sign .who{font-weight:600;font-size:18px;overflow-wrap:anywhere}
+.sign .big{font-weight:800;font-size:74px;line-height:1;letter-spacing:-.03em;margin:6px 0 0}
+.sign.zh .big{font-size:62px;letter-spacing:0;font-weight:900}
+.sign .til{font-weight:800;font-size:33px;line-height:1.15;margin:8px 0 0;font-variant-numeric:tabular-nums}
+.sign.soon .til{font-size:25px!important;letter-spacing:-.01em}
+.sign .sub{font-size:16px;margin:12px 0 0;line-height:1.4}
+.face{display:block;width:148px;margin:0 auto 12px}.face .pu{fill:currentColor;stroke:none}
+@media (prefers-reduced-motion:no-preference){.swing{animation:sw .9s ease-out}.face.awake{animation:bl 5s infinite;transform-origin:50% 55%}}
+@keyframes sw{0%{transform:rotate(0)}22%{transform:rotate(5deg)}48%{transform:rotate(-3.4deg)}72%{transform:rotate(1.6deg)}100%{transform:rotate(0)}}
+@keyframes bl{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:54px;padding:12px 24px;border:0;border-radius:16px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;cursor:pointer;text-align:center}
+.btn:active{transform:translateY(1px)}.btn.sun{background:var(--sun);color:var(--ink)}.btn.plain{background:none;border:2px solid var(--ink);color:var(--ink)}
+body.awake .btn.sun,body.none .btn.sun,body.soon .btn.sun{background:var(--ink);color:#fff}

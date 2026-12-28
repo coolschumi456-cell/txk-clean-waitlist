@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shh Until: a sleep sign for shift workers</title>
+<meta name="description" content="Work nights? Get the best hours to sleep, then send your family one link that shows when you're asleep and when it's fine to knock. Free, no app to install.">
+<meta property="og:title" content="Shh Until: a sleep sign for shift workers">
+<meta property="og:description" content="One link shows your family when you're asleep and when it's fine to knock.">
+<meta property="og:image" content="https://coolschumi456-cell.github.io/txk-clean-waitlist/shh/og.png">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#E9E6F7"><meta name="apple-mobile-web-app-title" content="Shh Until">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="app.css">
+<style>
+.wrap{max-width:1040px;margin:0 auto;padding:14px max(20px,env(safe-area-inset-right)) 60px max(20px,env(safe-area-inset-left))}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:52px}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.02em;text-decoration:none}
+.lang{background:none;border:0;padding:12px 4px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+h1{font-weight:800;font-size:clamp(33px,8.6vw,54px);line-height:1.06;letter-spacing:-.03em;margin:26px 0 14px;text-wrap:balance}
+:lang(zh) h1{letter-spacing:-.01em;line-height:1.22;font-size:clamp(31px,8vw,48px)}
+.lead{font-size:19px;margin:0 0 26px;max-width:34em}
+h2{text-wrap:balance;font-weight:800;font-size:25px;line-height:1.2;margin:0 0 16px;letter-spacing:-.015em}
+.box{background:var(--paper);border-radius:24px;padding:24px 20px;margin:0 0 18px}
+.kinds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:18px}
+.kinds button{border:2px solid var(--line);background:none;border-radius:16px;padding:12px 8px;font-weight:600;min-height:60px;cursor:pointer;line-height:1.25}
+.kinds small{display:block;font-weight:400;font-size:14px;font-variant-numeric:tabular-nums}
+.kinds [aria-pressed=true],.seg [aria-pressed=true]{background:var(--night);border-color:var(--night);color:#fff}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+label,.q{display:block;font-weight:600;font-size:15px;margin-bottom:14px}
+.q{margin-bottom:6px}
+input,select{display:block;width:100%;margin-top:6px;min-height:52px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;font-weight:400;font-size:17px}
+.seg{display:flex;gap:8px;margin-bottom:18px}.seg button{flex:1;min-height:50px;border:2px solid var(--line);background:none;border-radius:14px;cursor:pointer;padding:6px}
+.plan{list-style:none;margin:0;padding:0}.plan li{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+.plan li:first-child{border:0}.plan time{font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.plan .z{background:var(--night);color:var(--moon);border-radius:14px;padding:13px 14px;margin:4px -14px;border:0}.plan .z+li{border:0}
+.fine{font-size:14.5px;margin:14px 0 0}
+.go{width:100%;font-size:19px}.two .btn{padding:12px 10px}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
+.link{display:block;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px;font-size:15px;overflow-wrap:anywhere;user-select:all}
+.plus{background:var(--sun)}.plus ul{margin:0 0 18px;padding-left:1.1em}.plus li{margin:6px 0}
+.say{min-height:1.5em;margin:10px 0 0;font-weight:600}
+.steps{margin:0;padding-left:1.2em}.steps li{margin:8px 0}
+footer{font-size:14.5px;margin-top:30px}
+@media(min-width:900px){.grid{display:grid;grid-template-columns:380px 1fr;gap:56px;align-items:start}.stick{position:sticky;top:20px}.door{width:320px}h1{margin-top:8px}}
+#print{display:none}
+@media print{body{background:#fff}.wrap{display:none}#print{display:block;width:92mm;margin:0 auto;border:1.2mm solid #241F4A;border-radius:12mm;padding:42mm 8mm 10mm;text-align:center;position:relative}
+ #print::before{content:"";position:absolute;top:9mm;left:50%;width:26mm;height:26mm;margin-left:-13mm;border:.6mm dashed #241F4A;border-radius:50%}
+ #print b{display:block;font-size:72px;line-height:1;font-weight:800}#print p{font-size:19px;margin:4mm 0}#print svg{width:46mm;height:46mm}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><a class="logo" href="./">Shh Until</a><button class="lang" id="lang"></button></div>
+ <div class="grid">
+  <div class="stick">
+   <div class="door"><div class="knob"></div><div class="sign" id="sign"></div></div>
+  </div>
+  <div>
+   <h1 data-t="h1"></h1>
+   <p class="lead" data-t="lead"></p>
+
+   <section class="box" id="own" hidden>
+    <h2 data-t="ownH"></h2>
+    <span class="link" id="url"></span>
+    <button class="btn go" id="send" data-t="send"></button>
+    <div class="two"><button class="btn plain" id="woke" data-t="woke"></button><button class="btn plain" id="up" data-t="up"></button></div>
+    <div class="two"><button class="btn plain" id="copy" data-t="copy"></button><button class="btn plain" id="prn" data-t="print"></button></div>
+    <p class="say" id="say" role="status"></p>
+   </section>
+
+   <section class="box">
+    <h2 data-t="formH"></h2>
+    <div class="kinds" id="kinds"></div>
+    <div class="row"><label><span data-t="from"></span><input type="time" id="s"></label><label><span data-t="to"></span><input type="time" id="e"></label></div>
+    <div id="qAgain"><span class="q" data-t="again"></span><div class="seg" data-f="again"><button data-v="1" data-t="yes"></button><button data-v="" data-t="no"></button></div></div>
+    <div id="qSlept"><span class="q" data-t="slept"></span><div class="seg" data-f="slept"><button data-v="little" data-t="little"></button><button data-v="some" data-t="some"></button><button data-v="plenty" data-t="plenty"></button></div></div>
+    <div class="row"><label><span data-t="trip"></span><select id="c"><option>10</option><option>20</option><option selected>30</option><option>45</option><option>60</option><option>90</option></select></label>
+    <label><span data-t="name"></span><input id="n" maxlength="24" autocomplete="given-name"></label></div>
+   </section>
+
+   <section class="box">
+    <h2 data-t="planH"></h2>
+    <ol class="plan" id="plan"></ol>
+    <p class="fine" data-t="src"></p>
+   </section>
+
+   <button class="btn go" id="hang"></button>
+   <p class="say" id="say2" role="status"></p>
+   <p class="fine" data-t="priv" style="margin-bottom:26px"></p>
+
+   <section class="box plus" id="plus">
+    <h2 data-t="plusH"></h2>
+    <ul><li data-t="p1"></li><li data-t="p2"></li><li data-t="p3"></li></ul>
+    <div id="buy"><a class="btn go" id="buyb" target="_blank" rel="noopener" data-t="buy"></a>
+     <details style="margin-top:14px"><summary data-t="haveKey" style="cursor:pointer;padding:8px 0"></summary><label><span data-t="key"></span><input id="lic" autocomplete="off"></label><button class="btn" id="licb" data-t="unlock"></button></details></div>
+    <div id="rot" hidden>
+     <label><span data-t="rotL"></span><select id="rp"></select></label>
+     <label><span data-t="rotD"></span><input type="date" id="rd"></label>
+     <label><span data-t="words"></span><input id="m" maxlength="60"></label>
+     <button class="btn go" id="rots" data-t="rotSave"></button>
+    </div>
+    <p class="say" id="say3" role="status"></p>
+   </section>
+
+   <footer><span data-t="foot"></span> <a href="https://www.cdc.gov/niosh/work-hour-training-for-nurses/longhours/mod9/05.html" target="_blank" rel="noopener" data-t="srcA"></a></footer>
+  </div>
+ </div>
+</div>
+<div id="print"><b id="pb"></b><p id="pt"></p><div id="qr"></div><p id="pf" style="font-size:13px"></p></div>
+<script src="qr.js"></script><script src="core.js"></script><script src="maker.js"></script>
+</body>
+</html>
