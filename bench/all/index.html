@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Typical YouTube Shorts views in 3 industries</title>
-<meta name="description" content="We counted 1,468 Shorts from 226 business accounts, flops included. See what a typical Short gets in each industry.">
-<meta property="og:title" content="Typical YouTube Shorts views in 3 industries"><meta property="og:description" content="1,468 Shorts counted, flops included.">
+<meta name="description" content="We counted 1,175 Shorts from 110 business accounts, flops included. See what a typical Short gets in each industry.">
+<meta property="og:title" content="Typical YouTube Shorts views in 3 industries"><meta property="og:description" content="1,175 Shorts counted, flops included.">
 <meta property="og:image" content="https://coolschumi456-cell.github.io/txk-clean-waitlist/bench/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://coolschumi456-cell.github.io/txk-clean-waitlist/bench/all/"><link rel="icon" href="../icon.png">
 <style>
@@ -24,13 +24,14 @@ h1{font-weight:850;font-stretch:78%;font-size:clamp(40px,11.4vw,78px);line-heigh
  <div class="top"><button class="lk" id="lang">中文</button></div>
  <h1 data-t="h1">What a typical Short gets, by industry</h1>
  <p data-t="p">The middle Short when you line them all up by views. Tap an industry to check your own number.</p>
- <div id="list"><a class="r" href="../dental/"><span>Dental</span><b>200</b><i style="width:100.0%"></i></a><a class="r" href="../hvac/"><span>HVAC</span><b>190</b><i style="width:95.0%"></i></a><a class="r" href="../roofing/"><span>Roofing</span><b>150</b><i style="width:75.0%"></i></a></div>
- <p class="note" data-t="note">1,468 Shorts from 226 business accounts in 3 industries, each Short between 7 days and a year old, read from public YouTube pages in December 2026. Accounts were drawn at random from search results. YouTube only, not Reels or TikTok. Not affiliated with YouTube.</p>
+ <div id="list"><a class="r" href="../hvac/"><span>HVAC</span><b>570</b><i style="width:100.0%"></i></a><a class="r" href="../roofing/"><span>Roofing</span><b>300</b><i style="width:52.6%"></i></a><a class="r" href="../dental/"><span>Dental</span><b>260</b><i style="width:45.6%"></i></a></div>
+ <p class="note" data-t="note">1,175 Shorts from 110 business accounts in 3 industries, each Short between 7 days and a year old, read with YouTube API Services in December 2026. Business channels only, picked by posting date and not by popularity. YouTube only, not Reels or TikTok. Middle values are our own math, not YouTube's. Not affiliated with YouTube.</p>
+ <p class="note"><a href="../../privacy/">Privacy and terms</a></p>
 </main>
 <script type="module">
 import { L } from '../list.js';
 const zh = (() => { try { if (localStorage.odds_lang) return localStorage.odds_lang === 'zh'; } catch (e) {} return /^zh/i.test(navigator.language || ''); })(), $ = i => document.getElementById(i);
-if (zh) { document.documentElement.lang = 'zh-Hant'; $('lang').textContent = 'English'; const Z = { h1: '每個行業的短片，一般有多少人看', p: '把同行的短片照觀看數排好，正中間那一支的數字。點一個行業，看你的數字算好嗎。', note: '3 個行業、226 個商家帳號、1,468 支短片，每支上架 7 天到 1 年，2026 年 12 月從 YouTube 公開頁面讀的。帳號從搜尋結果隨機抽。只有 YouTube，不含 IG 和 TikTok。本站和 YouTube 無關。' }; document.title = Z.h1; document.querySelectorAll('[data-t]').forEach(e => { e.textContent = Z[e.dataset.t]; }); document.querySelectorAll('.r').forEach(a => { const r = L.find(x => a.getAttribute('href') === '../' + x[0] + '/'); if (r) a.firstElementChild.textContent = r[2]; }); }
+if (zh) { document.documentElement.lang = 'zh-Hant'; $('lang').textContent = 'English'; const Z = { h1: '每個行業的短片，一般有多少人看', p: '把同行的短片照觀看數排好，正中間那一支的數字。點一個行業，看你的數字算好嗎。', note: '3 個行業、110 個商家帳號、1,175 支短片，每支上架 7 天到 1 年，2026 年 12 月用 YouTube 官方管道讀的。只算商家，照發片日期挑、不照熱門程度挑。只有 YouTube，不含 IG 和 TikTok。本站和 YouTube 無關。' }; document.title = Z.h1; document.querySelectorAll('[data-t]').forEach(e => { e.textContent = Z[e.dataset.t]; }); document.querySelectorAll('.r').forEach(a => { const r = L.find(x => a.getAttribute('href') === '../' + x[0] + '/'); if (r) a.firstElementChild.textContent = r[2]; }); }
 $('lang').onclick = () => { try { localStorage.odds_lang = zh ? 'en' : 'zh'; } catch (e) {} location.reload(); };
 try { if (!localStorage.shh_me && /github\.io$/.test(location.hostname)) fetch('https://abacus.jasoncameron.dev/hit/bench-stats/open_all', { keepalive: true }).catch(() => {}); } catch (e) {}
 </script>
