@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Your client's 2026 in Shorts, on one card</title>
+<meta name="description" content="Type four numbers and get a year-end card your client will want to post. Free, no sign-up, your agency's name on it.">
+<meta property="og:title" content="Your client's 2026 in Shorts, on one card"><meta property="og:description" content="Four numbers in, one card out. Free, no sign-up.">
+<meta property="og:image" content="https://coolschumi456-cell.github.io/txk-clean-waitlist/year/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://coolschumi456-cell.github.io/txk-clean-waitlist/year/"><link rel="icon" href="../bench/icon.png">
+<style>
+@font-face{font-family:Archivo;src:url(../odds/a.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{font-family:Archivo,'PingFang TC','Noto Sans TC','Noto Sans CJK TC',system-ui,sans-serif;color:#111}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{-webkit-text-size-adjust:100%}[hidden]{display:none!important}
+body{margin:0;background:#fff;font-size:18px;line-height:1.5}button,input{font:inherit;color:inherit}:focus-visible{outline:4px solid #2979ff;outline-offset:2px}
+main{max-width:1080px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 60px max(18px,env(safe-area-inset-left))}
+.top{text-align:right}.lk{background:none;border:0;padding:8px 0;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+h1{font-weight:850;font-stretch:78%;font-size:clamp(36px,9.6vw,64px);line-height:1;letter-spacing:-.01em;margin:8px 0 22px;text-wrap:balance}
+h2{font-weight:850;font-stretch:80%;font-size:clamp(28px,7vw,40px);line-height:1.05;margin:0 0 10px;text-wrap:balance}p{margin:0 0 14px;text-wrap:pretty}
+.g{display:grid;gap:26px}@media(min-width:860px){.g{grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:56px}.l{order:2}}
+canvas{display:block;width:100%;height:auto}
+label{display:block;font-weight:700;margin:14px 0 5px}input{width:100%;min-height:56px;border:2px solid #111;border-radius:6px;padding:10px 14px;background:#fff}
+.two{display:grid;gap:0 12px;grid-template-columns:1fr 1fr}
+.sw{display:flex;gap:10px;margin:16px 0 0}.sw button{width:52px;height:52px;border-radius:6px;border:2px solid #111;cursor:pointer;padding:0}.sw button[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px #111}
+.go{display:flex;align-items:center;justify-content:center;width:100%;border:0;background:#111;color:#fff;font-weight:800;font-size:19px;min-height:60px;padding:10px 20px;border-radius:6px;cursor:pointer;margin-top:14px}
+.b{border-top:5px solid #111;margin-top:46px;padding-top:26px;max-width:620px}.say{font-weight:700;min-height:1.6em;margin-top:10px}.note{font-size:15px;color:#555;margin-top:40px;max-width:620px}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><button class="lk" id="lang">中文</button></div>
+ <h1 data-t="h1">Your client's 2026 in Shorts, on one card</h1>
+ <div class="g">
+  <div><canvas id="c" width="1080" height="1350" role="img" aria-label="Year card"></canvas><button class="go" id="save" data-t="save">Save the card</button></div>
+  <div class="l">
+   <label for="n" data-t="n">Channel or business</label><input id="n" maxlength="34" value="Maple Street Dental" autocomplete="off">
+   <div class="two"><div><label for="v" data-t="v">Views in 2026</label><input id="v" inputmode="numeric" value="186,400" autocomplete="off"></div><div><label for="s" data-t="s">Shorts posted</label><input id="s" inputmode="numeric" value="48" autocomplete="off"></div></div>
+   <div class="two"><div><label for="b" data-t="b">Best Short, views</label><input id="b" inputmode="numeric" value="41,200" autocomplete="off"></div><div><label for="t" data-t="t">What was it about?</label><input id="t" maxlength="38" value="the dog in the waiting room" autocomplete="off"></div></div>
+   <label for="a" data-t="a">Your agency (optional)</label><input id="a" maxlength="34" autocomplete="off">
+   <div class="sw" id="sw" role="group" aria-label="Color"></div>
+   <p style="margin-top:20px" data-t="how">Where the numbers are: YouTube Studio, Analytics, set the dates to 2026, then Content and Shorts.</p>
+  </div>
+ </div>
+ <div class="b">
+  <h2 data-t="h2">Want one like this every month?</h2>
+  <p data-t="p2">On the 1st we make a one-page report for each client, with your agency's name on it, and email it to you. The first one is free.</p>
+  <form id="f"><label for="ch" data-t="ch">Client's YouTube link</label><input id="ch" required maxlength="120" placeholder="youtube.com/@client" autocomplete="off"><label for="m" data-t="m">Email</label><input id="m" type="email" required autocomplete="email"><button class="go" data-t="send">Send me the first one free</button></form>
+  <p class="say" id="say" role="status"></p>
+ </div>
+ <p class="note" data-t="note">The card is drawn on your own device. Nothing you type is uploaded unless you send the form. Not affiliated with YouTube. Madison Square Garden seats counted as 19,500, a jumbo jet as 400.</p>
+ <p class="note" style="margin-top:0"><a href="../privacy/" data-t="pv">Privacy</a></p>
+</main>
+<script type="module" src="year.js"></script>
+</body>
+</html>
