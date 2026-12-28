@@ -16,7 +16,7 @@ function draw() {
   const V = num($('v').value), S = num($('s').value), B = num($('b').value), name = $('n').value.trim() || (zh ? '頻道名稱' : 'Your channel'), top = $('t').value.trim();
   x.fillStyle = bg; x.fillRect(0, 0, W, H); x.fillStyle = ink; x.textBaseline = 'alphabetic'; x.textAlign = 'left';
   fit(name, 850, 74, 80, I - 230); x.fillText(name, M, 142); F(850, 74, 80); x.textAlign = 'right'; x.fillText('2026', W - M, 142); x.textAlign = 'left'; x.fillRect(M, 178, I, 8);
-  const big = V >= 0 ? f(V) : '–', s = fit(big, 900, 430, 62, I + 10); const y = 236 + s * .74, d = big.includes(',') ? s * .2 : 18; x.fillText(big, M - s * .02, y);
+  const big = V >= 0 ? f(V) : '–', s = fit(big, 900, 430, 62, I + 10); const y = 236 + s * .74, d = big.includes(',') ? s * .2 : 36; x.fillText(big, M - s * .02, y);
   F(800, 64, 90); x.fillText(zh ? '次觀看' : 'views on Shorts', M, y + d + 56);
   const line = V >= 0 ? people(V) : ''; let yy = y + d + 130; F(500, 48, 90); for (const l of wrap(line, I)) { x.fillText(l, M, yy); yy += 58; }
   const by = 868; x.fillRect(M, by, I, 4); const L = [];
