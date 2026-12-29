@@ -1,0 +1,15 @@
+@font-face{font-family:'YC Hand';src:url(f/hand-latin.woff2);font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'YC Hand';src:url(f/hand-latin-ext.woff2);font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1EFF,U+20A0-20AB}
+@font-face{font-family:'YC Hand Zh';src:url(f/hand-zh.woff2);font-display:swap;unicode-range:U+3000-303F,U+4E00-9FFF,U+FF00-FFEF}
+@font-face{font-family:'YC Head';src:url(f/head-latin.woff2);font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+@font-face{font-family:'YC Head';src:url(f/head-latin-ext.woff2);font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1EFF}
+@font-face{font-family:'YC Print';src:url(f/print-latin.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'YC Print';src:url(f/print-latin-ext.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1EFF}
+:root{--ink:#1f3f9e;--deep:#152a68;--pen:#182a6e;--red:#b5281f;--paper:#fbfaf5;--copy:#f4de72;--cjk:'PingFang TC','Noto Sans TC','Noto Sans CJK TC','Microsoft JhengHei',sans-serif;--g:max(18px,env(safe-area-inset-left))}
+[hidden]{display:none!important}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--deep);font:400 18px/1.5 'YC Print',var(--cjk)}
+button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:3px solid #ff8a00;outline-offset:3px}a{color:inherit;text-underline-offset:4px}p{margin:0;max-width:34em;text-wrap:pretty}
+h1,h2,.hd{font-family:'YC Head',var(--cjk);font-weight:400;margin:0;line-height:.95;text-wrap:balance}h2{font-size:clamp(46px,11vw,78px);color:var(--ink)}
+:lang(zh) h1,:lang(zh) h2,:lang(zh) .hd{font-weight:800;line-height:1.16}:lang(zh) h2{font-size:clamp(34px,8.4vw,56px)}
+.hand{font-family:'YC Hand','YC Hand Zh',var(--cjk);color:var(--pen)}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:8px 28px;border:0;border-radius:3px;background:var(--red);color:#fff;font-weight:650;font-size:20px;line-height:1.15;text-align:center;text-decoration:none;cursor:pointer;transition:background .15s,transform .12s}.b:hover{background:#9c1f17}.b:active{transform:translateY(2px)}.b.w{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.b.w:hover{background:#1f3f9e14}.b[disabled]{opacity:.5;cursor:default}
