@@ -34,4 +34,5 @@ const offer=(el,c,{yes,no})=>{const l=c.B;el.lang=BCP[l];el.className='c';el.rep
  cv.onpointerdown=e=>{e.preventDefault();n.blur();hint.hidden=true;try{cv.setPointerCapture(e.pointerId)}catch(z){}cur=[at(e)];g.push(cur);x.beginPath();x.moveTo(...cur[0]);x.lineTo(cur[0][0]+.1,cur[0][1]);x.stroke()};
  cv.onpointermove=e=>{if(!cur)return;const p=at(e),q=cur[cur.length-1];if(Math.hypot(p[0]-q[0],p[1]-q[1])<2.5)return;x.beginPath();x.moveTo(...q);x.lineTo(...p);x.stroke();cur.push(p)};cv.onpointerup=cv.onpointercancel=()=>cur=null;
  y.onclick=()=>{const v=n.value.trim();if(!v||g.flat().length<4){er.textContent=fm('ns',l);if(!v)n.focus();return}er.textContent='';if(canSay)speechSynthesis.cancel();yes(v,packs(v,Date.now(),g))};
- w.onclick=()=>{if(canSay)speechSynthesis.cancel();no()}};
+ w.onclick=()=>{if(canSay)speechSynthesis.cancel();no()};
+ if(l==='zh')el.append(E('p','or','不想在手機上簽，可以改簽紙本。'))};

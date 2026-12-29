@@ -6,11 +6,11 @@ const CN={'零':0,'〇':0,'一':1,'二':2,'兩':2,'两':2,'三':3,'四':4,'五':
 const cnn=s=>{let t=0,sec=0,n=0,last=1;for(const c of s){if(c in CN)n=CN[c];else{const u={'十':10,'百':100,'千':1000}[c];if(u){sec+=(n||1)*u;n=0;last=u}else if(c==='萬'||c==='万'){t+=(sec+n)*1e4;sec=n=0;last=1e4}}}return t+sec+(n&&last>=100&&!/[十零〇]/.test(s.slice(-2,-1))&&/[百千萬万][一二兩两三四五六七八九]$/.test(s)?n*last/10:n)};
 // 1,250.50 / 1.250,50 / 1 250
 const num=s=>{s=s.replace(/[\s\u00a0\u202f]/g,'');const k=/k$/i.test(s);s=s.replace(/k$/i,'');if(/^\d{1,3}([.,]\d{3})+$/.test(s))s=s.replace(/[.,]/g,'');else{const m=s.match(/[.,](\d{1,2})$/);s=m?s.slice(0,-m[0].length).replace(/[.,]/g,'')+'.'+m[1]:s.replace(/[.,]/g,'')}return(+s||0)*(k?1000:1)};
-const hearz=t=>{let d=0,p=0,k=null,x=t;const N='[\\d一二兩两三四五六七八九十]+',v=s=>/\d/.test(s)?+s:cnn(s);
+const hearz=t=>{let d=0,p=0,k=null,x=t.replace(/(\d+(?:\.\d+)?)\s*[萬万]\s*(?:(\d)(?!\d)千?)?/g,(m,a,b)=>+a*1e4+(b?b*1e3:0)).replace(/(\d+(?:\.\d+)?)\s*千\s*(?:(\d)(?!\d)百?)?/g,(m,a,b)=>+a*1e3+(b?b*100:0));const N='[\\d一二兩两三四五六七八九十]+',v=s=>/\d/.test(s)?+s:cnn(s);
  x=x.replace(new RegExp(`(?:還要|要|需要|再|会|會)*\\s*(?:多|加|延後|延长|延長|晚)\\s*(${N})\\s*(天|日|個星期|个星期|週|周)|(${N})\\s*(天|日)`),(m,a,u,b)=>{d=v(a||b)*(/星期|週|周/.test(u||'')?7:1);return'，'});
  x=x.replace(/(?:總共|一共|多加|加收|要|收|共|加)?\s*(?:US\$|NT\$|\$)?\s*((?:\d[\d,]*(?:\.\d+)?|[零〇一二兩两三四五六七八九十百千萬万]{2,})(?:\s*[萬万千])?)\s*(塊錢|块钱|塊|块|元|美金|美元|台幣|台币|歐元|歐|欧元|英鎊)(?:美金|美元|台幣|台币)?/,(m,a,u)=>{const q=a.match(/^([\d,.]+)\s*([萬万千])?$/);p=q?num(q[1])*({'萬':1e4,'万':1e4,'千':1e3}[q[2]]||1):cnn(a);k=/美/.test(m)?'USD':/台/.test(m)?'TWD':/欧|歐/.test(m)?'EUR':/英鎊/.test(m)?'GBP':null;return'，'});
  if(!p)x=x.replace(/(?:US\$|NT\$|\$)?\s*(\d[\d,]*(?:\.\d+)?)(?!\s*(?:個|个|公分|公尺|吋|坪|片|條|条|間|间|扇|層|层|%|號|号|\d))/,(m,a)=>{const n=num(a);if(n<10)return m;p=n;return'，'});
- if(!p)x=x.replace(/([一二兩两三四五六七八九][零〇一二兩两三四五六七八九十百千萬万]*[百千萬万][零〇一二兩两三四五六七八九十百千萬万]*)\s*$/,(m,a)=>{p=cnn(a);return''});
+ if(!p)x=x.replace(/([一二兩两三四五六七八九][零〇一二兩两三四五六七八九十百千萬万]*[百千萬万][零〇一二兩两三四五六七八九十百千萬万]*)[\s，,]*$/,(m,a)=>{p=cnn(a);return''});
  return{t:x,p,d,k}};
 const hear=(raw,l)=>{let t=' '+raw.replace(/\s+/g,' ').trim()+' ',d=0,p=0,k=null;
  if(l==='zh'){const r=hearz(raw);t=r.t;p=r.p;d=r.d;k=r.k}
