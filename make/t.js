@@ -1,0 +1,57 @@
+// words for five trades in three languages. {N} shop name, {C} city
+const T={
+en:{
+ui:{call:'Call',wa:'WhatsApp',sms:'Text us',mail:'Email',do:'What we do',how:'How it goes',rev:'What customers say',revp:'Your newest Google reviews go here, in your customers’ own words.',where:'Where we work',area:'{C} and the towns around it',ask:'Tell us what you need',askp:'Write it here. It opens as a message on your phone, ready to send to us.',name:'Your name',need:'What’s the job?',street:'Street or area',swa:'Send on WhatsApp',ssms:'Send as a text',smail:'Send by email',nop:'Add your phone number and this button works.',hi:'Hi {N}, I’m',hours:'Your opening hours go here.',draft:'Draft for {N}. Not their official site yet.',by:'Made by {B}.',mine:'Make one for your shop'},
+roof:{k:'Roofing',h:'A dry house starts up here.',s:'Roof repairs and new roofs in {C}. Send a photo, or call and we’ll come and look.',
+a:[['Leaks','Water finds a way in far from where it drips. We trace it back, then close it.'],['New roofs','Old roof off, new one on, yard clean. You choose the material and see it first.'],['Storm checks','Wind and hail damage is hard to see from the ground. We go up and take the photos.']],
+p:[['You call or send a photo','A stain, a drip, a missing piece. That’s enough to start.'],['We go up and look','You get photos of everything we find.'],['You get a price','In writing, before any work starts.'],['We fix it and clean up','Nails, offcuts and old material leave with us.']]},
+hvac:{k:'Heating and cooling',h:'Too hot? Too cold? Call.',s:'Air conditioning and heating in {C}. Repairs, servicing and new units.',
+a:[['Repairs','No cold air, odd noises, water on the floor. We find the cause before we change a part.'],['Servicing','Filters, coils, drains and gas pressure. A clean unit uses less power.'],['New units','We measure the rooms first, so you don’t pay for a bigger one than you need.']],
+p:[['Tell us what it’s doing','A noise, a smell, warm air. Any detail helps.'],['We find the cause','Tested, not guessed.'],['You get a price','In writing, before any work starts.'],['It runs before we leave','We check the temperature with you.']]},
+plumb:{k:'Plumbing',h:'Something’s dripping? We’re close by.',s:'Plumbing in {C}. Leaks, blocked drains and water heaters.',
+a:[['Leaks and pipes','Behind the wall or under the sink. We open as little as we can and close it again.'],['Drains','Slow, smelly or blocked. We clear it, then find out why it happened.'],['Water heaters','Repaired if it’s worth it, replaced if it isn’t. We’ll tell you which.']],
+p:[['Close the valve, then call','Not sure which one? We’ll tell you on the phone.'],['We find the leak','You see it too.'],['You get a price','In writing, before any work starts.'],['Dry before we leave','We run the water and check every joint.']]},
+elec:{k:'Electrical',h:'Lights out? We’ll find out why.',s:'Electrical work in {C}. Faults, panels, lighting and car chargers.',
+a:[['Faults','A breaker that keeps tripping is telling you something. We find out what.'],['Panels and wiring','Old boards replaced, circuits split, every breaker labelled.'],['Chargers and lighting','Car chargers, outdoor lights, new sockets where you need them.']],
+p:[['Tell us what happened','A trip, a smell, a dead socket.'],['Power off, then we test','Circuit by circuit, until we have it.'],['You get a price','In writing, before any work starts.'],['Lights on','We test it with you and label what we changed.']]},
+gard:{k:'Garden and landscaping',h:'A garden you’ll want to sit in.',s:'Garden care and landscaping in {C}. Mowing, planting, paths and patios.',
+a:[['Regular care','Lawn, hedges and beds on a day that suits you. Clippings go with us.'],['Paths and patios','Laid on a proper base, so the stones are still level next year.'],['New lawns and planting','Plants that suit your soil and your sun, not only the photo.']],
+p:[['Send a photo of the garden','However it looks right now.'],['We walk it with you','Sun, soil, water, and how you want to use it.'],['You get a plan and a price','In writing, before any work starts.'],['We build it and clear up','Then show you how to look after it.']]}},
+es:{
+ui:{call:'Llamar',wa:'WhatsApp',sms:'Mensaje',mail:'Correo',do:'Qué hacemos',how:'Cómo trabajamos',rev:'Lo que dicen los clientes',revp:'Aquí van sus reseñas más recientes de Google, con las palabras de sus clientes.',where:'Dónde trabajamos',area:'{C} y alrededores',ask:'Cuéntenos qué necesita',askp:'Escríbalo aquí. Se abre como mensaje en su teléfono, listo para enviar.',name:'Su nombre',need:'¿Qué hay que hacer?',street:'Calle o zona',swa:'Enviar por WhatsApp',ssms:'Enviar por mensaje',smail:'Enviar por correo',nop:'Agregue su teléfono y este botón funciona.',hi:'Hola {N}, soy',hours:'Aquí va su horario.',draft:'Borrador para {N}. Todavía no es su sitio oficial.',by:'Hecho por {B}.',mine:'Haga uno para su negocio'},
+roof:{k:'Techos',h:'Una casa seca empieza aquí arriba.',s:'Reparación de techos y techos nuevos en {C}. Mande una foto, o llame y vamos a verlo.',
+a:[['Goteras','El agua entra lejos de donde gotea. Buscamos por dónde y lo cerramos.'],['Techos nuevos','Quitamos el viejo, ponemos el nuevo y dejamos limpio. Usted ve el material antes.'],['Revisión tras la tormenta','El daño del viento y el granizo no se ve desde abajo. Subimos y tomamos las fotos.']],
+p:[['Llame o mande una foto','Una mancha, una gotera, una pieza que falta. Con eso empezamos.'],['Subimos a ver','Le damos fotos de todo lo que encontramos.'],['Recibe el precio','Por escrito, antes de empezar.'],['Reparamos y limpiamos','Clavos, recortes y material viejo se van con nosotros.']]},
+hvac:{k:'Aire y calefacción',h:'¿Mucho calor? ¿Mucho frío? Llámenos.',s:'Aire acondicionado y calefacción en {C}. Reparación, mantenimiento y equipos nuevos.',
+a:[['Reparación','No enfría, hace ruido, tira agua. Buscamos la causa antes de cambiar una pieza.'],['Mantenimiento','Filtros, serpentín, desagüe y presión del gas. Un equipo limpio gasta menos luz.'],['Equipos nuevos','Primero medimos el cuarto, para que no pague por uno más grande de lo que necesita.']],
+p:[['Cuéntenos qué hace','Un ruido, un olor, aire tibio. Todo ayuda.'],['Buscamos la causa','Con mediciones, no adivinando.'],['Recibe el precio','Por escrito, antes de empezar.'],['Funciona antes de irnos','Revisamos la temperatura con usted.']]},
+plumb:{k:'Plomería',h:'¿Algo gotea? Estamos cerca.',s:'Plomería en {C}. Fugas, drenajes tapados y calentadores de agua.',
+a:[['Fugas y tuberías','Detrás de la pared o bajo el fregadero. Abrimos lo mínimo y lo volvemos a cerrar.'],['Drenajes','Lento, con mal olor o tapado. Lo destapamos y vemos por qué pasó.'],['Calentadores de agua','Se repara si vale la pena, se cambia si no. Le decimos cuál es su caso.']],
+p:[['Cierre la llave y llame','¿No sabe cuál es? Le decimos por teléfono.'],['Encontramos la fuga','Usted también la ve.'],['Recibe el precio','Por escrito, antes de empezar.'],['Seco antes de irnos','Abrimos el agua y revisamos cada unión.']]},
+elec:{k:'Electricidad',h:'¿Se fue la luz? Buscamos la causa.',s:'Trabajos eléctricos en {C}. Fallas, tableros, iluminación y cargadores para auto.',
+a:[['Fallas','Si el interruptor salta una y otra vez, algo pasa. Buscamos qué es.'],['Tableros y cableado','Tableros viejos cambiados, circuitos separados, cada interruptor con su etiqueta.'],['Cargadores e iluminación','Cargadores para auto, luz exterior y contactos nuevos donde los necesita.']],
+p:[['Cuéntenos qué pasó','Un salto, un olor, un contacto muerto.'],['Cortamos la luz y medimos','Circuito por circuito, hasta encontrarlo.'],['Recibe el precio','Por escrito, antes de empezar.'],['Vuelve la luz','Lo probamos con usted y etiquetamos lo que cambió.']]},
+gard:{k:'Jardinería',h:'Un jardín para quedarse afuera.',s:'Jardinería y paisajismo en {C}. Césped, plantas, caminos y patios.',
+a:[['Cuidado regular','Césped, setos y canteros el día que le convenga. Nos llevamos los restos.'],['Caminos y patios','Sobre una buena base, para que el año que viene las piedras sigan parejas.'],['Césped y plantas nuevas','Plantas para su suelo y su sol, no solo para la foto.']],
+p:[['Mande una foto del jardín','Como esté ahora.'],['Lo recorremos con usted','Sol, suelo, agua y cómo lo quiere usar.'],['Recibe el plan y el precio','Por escrito, antes de empezar.'],['Lo hacemos y limpiamos','Y le mostramos cómo cuidarlo.']]}},
+zh:{
+ui:{call:'打電話',wa:'WhatsApp',sms:'傳簡訊',mail:'寫信',do:'我們做什麼',how:'怎麼進行',rev:'客人怎麼說',revp:'你最新的 Google 評論會放在這裡，用客人自己的話。',where:'服務範圍',area:'{C}和附近地區',ask:'告訴我們要做什麼',askp:'寫在這裡，手機會打開一則寫好的訊息，按傳送就好。',name:'你的名字',need:'要處理什麼？',street:'哪條路、哪一區',swa:'用 WhatsApp 傳',ssms:'用簡訊傳',smail:'用 Email 傳',nop:'填上電話，這顆按鈕就能用。',hi:'{N}你好，我是',hours:'營業時間放這裡。',draft:'這是給{N}看的草稿，還不是他們的正式網站。',by:'{B}製作。',mine:'幫你的店做一個'},
+roof:{k:'屋頂工程',h:'屋頂不漏，家才乾爽。',s:'{C}修屋頂、換屋頂。傳張照片，或打來，我們過去看。',
+a:[['抓漏','滴水的地方，通常不是進水的地方。我們往回找，再把它封好。'],['換新屋頂','舊的拆掉、新的鋪好、地上清乾淨。材料先給你看過。'],['颱風後檢查','站在地上看不到的損傷，我們上去拍給你看。']],
+p:[['打來，或傳張照片','一塊水漬、一滴水、少一片瓦，這樣就能開始。'],['我們上去看','找到什麼，都拍給你。'],['給你報價','寫清楚，你點頭才動工。'],['修好，清乾淨','釘子、邊料、舊材料，我們全部帶走。']]},
+hvac:{k:'冷氣空調',h:'太熱？太冷？打來就好。',s:'{C}冷氣維修、保養、安裝。',
+a:[['維修','不冷、有怪聲、滴水。先找到原因，再決定要不要換零件。'],['保養清洗','濾網、散熱片、排水、冷媒壓力。機器乾淨，比較省電。'],['裝新機','先量房間大小，不讓你多花錢買太大台。']],
+p:[['說說它怎麼了','有聲音、有味道、吹熱風，什麼都可以講。'],['找出原因','用量的，不用猜的。'],['給你報價','寫清楚，你點頭才動工。'],['會冷，我們才走','溫度跟你一起看過。']]},
+plumb:{k:'水電水管',h:'哪裡在滴水？我們就在附近。',s:'{C}水管維修。漏水、排水不通、熱水器。',
+a:[['漏水和水管','牆裡面或水槽下面，能不敲就不敲，敲了會補好。'],['排水不通','流得慢、有味道、塞住了。先通，再找為什麼會塞。'],['熱水器','能修就修，不值得修會直接告訴你。']],
+p:[['先關水，再打來','不知道關哪一個？電話裡教你。'],['找到漏的地方','你也會看到。'],['給你報價','寫清楚，你點頭才動工。'],['乾了，我們才走','開水測試，每個接頭都看過。']]},
+elec:{k:'電工',h:'沒電了？我們來找原因。',s:'{C}電路檢修、配電箱、燈具、電動車充電樁。',
+a:[['跳電檢修','一直跳電，是電路在提醒你。我們找出是哪裡。'],['配電箱和配線','換舊箱、分迴路，每個開關都貼上名字。'],['充電樁和燈具','車子充電、戶外燈，要用的地方加插座。']],
+p:[['說說發生什麼事','跳電、有焦味、插座沒電。'],['先斷電，再測','一條一條測，找到為止。'],['給你報價','寫清楚，你點頭才動工。'],['燈亮','跟你一起試過，改了哪裡都貼標籤。']]},
+gard:{k:'庭園景觀',h:'一個讓你想坐在外面的院子。',s:'{C}庭園維護和造景。割草、種植、步道、露台。',
+a:[['定期維護','草皮、樹籬、花圃，選你方便的日子來。剪下來的我們帶走。'],['步道和露台','底下打好，明年石板還是平的。'],['新草皮和種植','挑適合你家土和日照的，不是只有照片好看。']],
+p:[['傳張院子的照片','現在長什麼樣都可以。'],['跟你走一圈','看日照、土、水，還有你想怎麼用。'],['給你圖和報價','寫清楚，你點頭才動工。'],['做好，清乾淨','再教你怎麼照顧。']]}}};
+const TR=['roof','hvac','plumb','elec','gard'];
+const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=s=>{try{return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))))}catch(e){return null}};
+const hit=e=>{try{if(localStorage.shh_me||!/github\.io$/.test(location.hostname)||self!==top)return;fetch('https://abacus.jasoncameron.dev/hit/make-stats/'+e,{keepalive:true}).catch(()=>{})}catch(x){}};
