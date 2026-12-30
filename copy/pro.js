@@ -1,5 +1,5 @@
 // Signed links are made with the private key kept off this site. Sign the base64url text, not the decoded JSON.
-const PAY='';
+const PAY='https://www.paypal.com/ncp/payment/KR3UW6SZZVNTC';
 const PUB={kty:'EC',crv:'P-256',x:'pyooX-_aLZM68u2dcO1wza-cL3wocOa2az6qG7bLmFU',y:'od1U06bR6AJ4jUA33M9I4AouO-z2W52E91SKTB1OuZw'};
 const DAY=86400000;
 const verify=async token=>{try{
