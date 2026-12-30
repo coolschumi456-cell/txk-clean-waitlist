@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>8 videos a month from your job photos | Perpetual</title>
+  <meta name="description" content="Send the job photos already on your phone. Get 8 finished vertical videos a month: time-lapses, before and afters, room tours.">
+  <meta property="og:title" content="One photo of your finished job. The whole build in 15 seconds.">
+  <meta property="og:description" content="8 finished videos a month from the job photos already on your phone.">
+  <meta property="og:image" content="https://coolschumi456-cell.github.io/txk-clean-waitlist/reno/media/kitchen.jpg">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .cover .action {
+      position: absolute;
+      left: var(--margin);
+      bottom: max(1rem, env(safe-area-inset-bottom));
+      width: auto;
+      padding: 9px 16px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cover { padding-bottom: max(15svh, 8rem); }
+      .cover .action { bottom: 4rem; }
+      .cover small { bottom: 4.6rem; }
+    }
+  </style>
+  <script src="reveal.js" defer></script>
+  <script src="page.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="cover">
+      <video autoplay muted loop playsinline poster="media/kitchen.jpg" src="media/kitchen.mp4"
+             aria-label="Kitchen renovation"></video>
+      <h1><span>One photo of your finished job.</span> <em>The whole build in 15 seconds.</em></h1>
+      <a class="action" href="#month">See a month <span aria-hidden="true">↓</span></a>
+      <small>AI visualization</small>
+    </header>
+
+    <section id="month" class="month" aria-labelledby="paid-title">
+      <div class="intro">
+        <h2 id="paid-title">What a month looks like</h2>
+        <p>Send the job photos already on your phone. Get these back, with your name on the end.</p>
+      </div>
+      <div class="grid">
+        <button type="button"><video muted loop playsinline preload="none" poster="pack/01.jpg" src="pack/01.mp4"></video>Time-lapse</button>
+        <button type="button"><video muted loop playsinline preload="none" poster="pack/02.jpg" src="pack/02.mp4"></video>Swipe</button>
+        <button type="button"><video muted loop playsinline preload="none" poster="pack/03.jpg" src="pack/03.mp4"></video>Room tour</button>
+        <button type="button"><video muted loop playsinline preload="none" poster="pack/04.jpg" src="pack/04.mp4"></video>Details</button>
+        <button type="button"><video muted loop playsinline preload="none" poster="pack/05.jpg" src="pack/05.mp4"></video>Rewind</button>
+        <button type="button"><video muted loop playsinline preload="none" poster="pack/06.jpg" src="pack/06.mp4"></video>Then / Now</button>
+        <button type="button"><video muted loop playsinline preload="none" poster="pack/07.jpg" src="pack/07.mp4"></video>Stages</button>
+        <button type="button"><video muted loop playsinline preload="none" poster="pack/08.jpg" src="pack/08.mp4"></video>Which one?</button>
+      </div>
+      <p class="note">Demo kitchen, not a client. Demolition and build shots are AI visualizations.</p>
+      <div class="order">
+        <p class="price"><strong>8 videos a month. US$735.</strong> Reveals, room tours and build time-lapses. Cancel anytime.</p>
+        <p class="plan">Start with one for US$95. You see it first and pay only if you want to use it. Go monthly within 30 days and get 2 extra videos.</p>
+        <button type="button" class="action" id="want" aria-expanded="false" aria-controls="request">Start with one video</button>
+        <form id="request" hidden>
+          <label class="field">Company name<input type="text" id="business" autocomplete="organization" maxlength="100" required></label>
+          <label class="field">Email<input type="email" id="email" autocomplete="email" required></label>
+          <label class="field">Finished photo link or website (optional)<input type="text" id="url" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false"></label>
+          <button class="action" id="send" type="submit">Send request</button>
+          <p role="alert" class="notice" id="retry"></p>
+        </form>
+        <div id="followup" tabindex="-1" hidden>
+          <p>Reply with your photo to coolschumi456@gmail.com</p>
+          <a class="action" id="reply" href="mailto:coolschumi456@gmail.com?subject=RENO%20%E2%80%94%20Finished%20photo">Email photo</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="studio" class="spread studio" aria-labelledby="free-title">
+      <div class="intro">
+        <h2 id="free-title">Try one yourself, free</h2>
+        <p>Two photos in, a 7-second before and after out. No account. Nothing is uploaded.</p>
+      </div>
+      <div class="pickers" id="pickers">
+        <label><input type="file" id="before" accept="image/*"><span>Before photo</span></label>
+        <label><input type="file" id="after" accept="image/*"><span>After photo</span></label>
+      </div>
+      <div class="stage" id="stage">
+        <img id="drawing" src="room.svg" alt="" width="480" height="650">
+        <canvas hidden id="frame" width="1080" height="1920" tabindex="0"
+                aria-label="Move the selected photo with a finger or arrow keys. Pinch to zoom."></canvas>
+        <video hidden id="result" controls muted loop playsinline aria-label="Your reveal"></video>
+      </div>
+      <div class="settings" id="settings">
+        <div id="align" hidden>
+          <div class="tools">
+            <div role="group" aria-label="Adjust photo">
+              <button type="button" id="edit-before" aria-pressed="true">Before</button>
+              <button type="button" id="edit-after" aria-pressed="false">After</button>
+            </div>
+            <button type="button" class="text-button" id="reset">Reset</button>
+          </div>
+          <label class="check" id="overlay-row"><input id="overlay" type="checkbox" checked>Overlay photos</label>
+          <p class="hint">Drag to position. Pinch to zoom.</p>
+          <label class="slider">Zoom<input id="zoom" type="range" min="1" max="4" step=".01" value="1"></label>
+          <label class="slider">Angle<input id="angle" type="range" min="-15" max="15" step=".1" value="0"></label>
+        </div>
+        <label class="field">Company name<input id="company" type="text" autocomplete="organization" maxlength="80" required></label>
+        <label class="check"><input id="credit" type="checkbox" checked>Show “made with Perpetual”</label>
+        <button class="action" type="button" id="make">Make video</button>
+      </div>
+      <div id="recording" hidden>
+        <label>Making your video<progress id="progress" value="0" max="7"></progress></label>
+      </div>
+      <div id="export" hidden>
+        <a class="action" id="download" download>Download</a>
+        <button class="action secondary" type="button" id="share">Share</button>
+        <button class="text-button" type="button" id="edit">Edit photos</button>
+      </div>
+      <p class="notice" id="status" role="status"></p>
+    </section>
+
+    <section class="questions" aria-label="Frequently asked questions">
+      <h2>Questions</h2>
+      <dl>
+        <div>
+          <dt>Is the build footage real?</dt>
+          <dd>No. Time-lapses are AI visualizations made from your photo, and we label them. The finished room is always your real photo.</dd>
+        </div>
+        <div>
+          <dt>Do you keep my photos?</dt>
+          <dd>With the free tool, photos never leave your phone. For paid orders, we use them only for your video and delete them on request.</dd>
+        </div>
+        <div>
+          <dt>How long?</dt>
+          <dd>Within 2 days.</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>
