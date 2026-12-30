@@ -18,7 +18,7 @@ const draw=(cv,st,pad)=>{const d=Math.min(3,devicePixelRatio||1),b=cv.getBoundin
 const thin=(p,e)=>{if(p.length<3)return p;let m=0,k=0,[a,b]=[p[0],p[p.length-1]],d=Math.hypot(b[0]-a[0],b[1]-a[1])||1;for(let i=1;i<p.length-1;i++){const h=Math.abs((b[0]-a[0])*(a[1]-p[i][1])-(a[0]-p[i][0])*(b[1]-a[1]))/d;if(h>m){m=h;k=i}}return m>e?thin(p.slice(0,k+1),e).slice(0,-1).concat(thin(p.slice(k),e)):[a,b]};
 const packs=(n,t,g)=>{const f=g.flat(),X=Math.min(...f.map(p=>p[0])),Y=Math.min(...f.map(p=>p[1])),W=Math.max(...f.map(p=>p[0]))-X,H=Math.max(...f.map(p=>p[1]))-Y,k=Math.min(511/(W||1),511/(H||1),1.6);return[enc0(n),Math.round(t/1000).toString(36),...g.slice(0,30).map(s=>thin(s,1).map(p=>{const v=(Math.round((p[0]-X)*k)<<9)|Math.round((p[1]-Y)*k);return B64[v>>12]+B64[v>>6&63]+B64[v&63]}).join(''))].join('.')};
 const opens=s=>{const a=(s||'').split('.');if(a.length<3)return null;const n=dec0(a[0]);if(typeof n!=='string'||!n)return null;const g=a.slice(2).map(q=>(q.match(/.{3}/g)||[]).map(z=>{const v=B64.indexOf(z[0])<<12|B64.indexOf(z[1])<<6|B64.indexOf(z[2]);return[v>>9,v&511]})).filter(q=>q.length);return g.length?{n:n.slice(0,60),t:parseInt(a[1],36)*1000,g}:null};
-const base=()=>location.href.split('#')[0].replace(/index\.html$/,'').replace(/\/y\/$/,'/');
+const base=()=>location.href.split(/[?#]/)[0].replace(/index\.html$/,'').replace(/\/y\/$/,'/');
 const dayl=(t,l)=>new Date(t).toLocaleDateString(BCP[l],{year:'numeric',month:'short',day:'numeric'});
 const facts=(c,l)=>E('div','fa',null,E('div','r',null,E('span','',fm('days',l)),E('span','',days(c,l))),E('div','r',null,E('span','',fm('pay',l)),E('span','',paid(c,l))));
 // the customer's screen: same on the contractor's phone and on their own

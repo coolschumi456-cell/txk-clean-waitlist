@@ -59,7 +59,7 @@ const sayit=()=>{const my=++turn,t=$('txt').value.trim();$('bk').hidden=true;$('
 let tm;
 // typing works like talking: a number counts as the price when it's marked as money or comes last
 const CASH=/[$€£]|\b(?:dollars?|bucks?|usd|cad|aud|nzd|mxn|eur|gbp|euros?|quid|pesos?|reais|real|z[lł]|z[lł]ot\p{L}*)(?!\p{L})|\bd[oó]lar\p{L}*|\bdolar\p{L}*|元|塊|块|美金|台幣|台币/iu;
-const typed=()=>{const h=hear($('txt').value,A),raw=$('txt').value.trim(),sure=h.p>0&&(CASH.test(raw)||/\d[\d.,]*k?[\s.!]*$/i.test(raw));
+const typed=()=>{const h=hear($('txt').value,A),raw=$('txt').value.trim(),sure=h.p>0&&(h.s||CASH.test(raw)||/\d[\d.,]*k?[\s.!]*$/i.test(raw));
  if(!hp){if(sure){c.p=h.p;$('pr').value=h.p;$('ce').textContent='';if(h.k&&CUR.includes(h.k))$('cur').value=c.k=h.k}else if(!kp){c.p=0;$('pr').value=''}}
  if(!hd&&(h.d||!kd))$('dx').textContent=c.x=h.d;
  return(sure||!h.p)&&(h.p&&!hp||h.d&&!hd)?h:null};
