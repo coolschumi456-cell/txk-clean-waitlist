@@ -6,8 +6,10 @@ const sum=L=>Math.round(L.reduce((a,i)=>a+(+i.p||0),0)*100)/100;
 // "#4 rebar" is the contractor's own words, not one of our list codes
 const hs=s=>{if(!s||s[0]!=='#')return s;try{if(item(s.slice(1),'en').length)return s}catch(e){}return'\uff03'+s.slice(1)};
 const KEY=['id','A','B','o','t','p','k','x','y','f','co','ph','w','n','d'];
-const packc=c=>enc0(c.L?[3,...KEY.map(k=>c[k]),c.L.map(i=>[i.o,i.t||'',i.p]),c.dp||0]:[2,...KEY.map(k=>c[k])]);
-const openc=s=>{const a=dec0(s||'');if(!Array.isArray(a)||a[0]!==2&&a[0]!==3)return null;const c={};KEY.forEach((k,i)=>c[k]=a[i+1]);if(a[0]===3){const L=a[KEY.length+1];if(!Array.isArray(L)||!L.length||L.length>40)return null;c.L=[];for(const q of L){if(!Array.isArray(q)||typeof q[0]!=='string'||!(+q[2]>=0))return null;if(q[0][0]==='#')try{item(q[0].slice(1),'en').length}catch(e){return null}c.L.push({o:q[0].slice(0,300),t:String(q[1]||'').slice(0,300),p:+q[2]})}c.o='';c.p=sum(c.L);c.dp=Math.max(0,Math.min(c.p,+a[KEY.length+2]||0))}const n=+c.p;if(!LG.includes(c.A)||!LG.includes(c.B)||!CUR.includes(c.k)||!(n>0)||typeof c.o!=='string'||isNaN(Date.parse(c.d)))return null;if(c.o[0]==='#'){try{item(c.o.slice(1),'en').length}catch(e){return null}}c.p=n;c.x=Math.max(0,Math.min(365,+c.x||0));for(const k of['f','co','ph','n','t','id'])c[k]=String(c[k]||'').slice(0,600);return c};
+// The optional last field also marks a Pro copy when all three lines are blank.
+const line=a=>Array.isArray(a)?[60,160,120].map((n,i)=>typeof a[i]==='string'?a[i].trim().slice(0,n):''):null;
+const packc=c=>{const a=[c.L?3:2,...KEY.map(k=>c[k])];if(c.L)a.push(c.L.map(i=>[i.o,i.t||'',i.p]),c.dp||0);if(c.pro)a.push(c.pro);return enc0(a)};
+const openc=s=>{const a=dec0(s||'');if(!Array.isArray(a)||a[0]!==2&&a[0]!==3)return null;const c={};KEY.forEach((k,i)=>c[k]=a[i+1]);if(a[0]===3){const L=a[KEY.length+1];if(!Array.isArray(L)||!L.length||L.length>40)return null;c.L=[];for(const q of L){if(!Array.isArray(q)||typeof q[0]!=='string'||!(+q[2]>=0))return null;if(q[0][0]==='#')try{item(q[0].slice(1),'en').length}catch(e){return null}c.L.push({o:q[0].slice(0,300),t:String(q[1]||'').slice(0,300),p:+q[2]})}c.o='';c.p=sum(c.L);c.dp=Math.max(0,Math.min(c.p,+a[KEY.length+2]||0))}c.pro=line(a[KEY.length+(c.L?3:1)]);const n=+c.p;if(!LG.includes(c.A)||!LG.includes(c.B)||!CUR.includes(c.k)||!(n>0)||typeof c.o!=='string'||isNaN(Date.parse(c.d)))return null;if(c.o[0]==='#'){try{item(c.o.slice(1),'en').length}catch(e){return null}}c.p=n;c.x=Math.max(0,Math.min(365,+c.x||0));for(const k of['f','co','ph','n','t','id'])c[k]=String(c[k]||'').slice(0,600);return c};
 const sha=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))];
 const code=async s=>{const h=await sha(new TextEncoder().encode(s)),A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let o='';for(let i=0;i<12;i++)o+=A[h[i]&31]+(i===3||i===7?'-':'');return o};
 const txt=(i,c,l)=>i.o[0]==='#'?item(i.o.slice(1),l):l===c.A?i.o:(i.t||i.o),brief=(c,l)=>c.L?txt(c.L[0],c,l)+(c.L.length>1?' +'+(c.L.length-1):''):said(c,l),T0=(c,l)=>fm(c.L?'qt':'ttl',l);
@@ -29,9 +31,10 @@ const fr=(a,b)=>E('div','r',null,E('span','',a),E('span','',b));
 // what the work is: one line, or a list with prices
 const work=(c,l,both)=>c.L?[E('div','ql',null,...c.L.map(i=>{const o=both?both:c.A,x=o!==l?txt(i,c,o):'',d=E('div','',null,E('span','',txt(i,c,l)),E('b','',money(i.p,c.k,l)));if(x&&x!==txt(i,c,l))d.append(E('small','',x));return d})),E('p','or qt',fm('qtot',l))]:[E('h1','wk',said(c,l))];
 const facts=(c,l)=>c.L?E('div','fa',null,...(c.x?[fr(fm('qdy',l),dys(c.x,l))]:[]),...(c.dp?[fr(fm('qst',l),money(c.dp,c.k,l)),fr(fm('qpe',l),money(c.p-c.dp,c.k,l))]:[fr(fm('pay',l),fm('qpe',l))])):E('div','fa',null,E('div','r',null,E('span','',fm('days',l)),E('span','',days(c,l))),E('div','r',null,E('span','',fm('pay',l)),E('span','',paid(c,l))));
+const brand=(name,ph,p,l)=>{const b=E('span','brand',String(name));if(p){const[n,a,w]=p;for(const x of[n&&fm('lic',l)+' '+n,a,w])if(x)b.append(E('span','',x))}if(ph)b.append(E('span','',String(ph)));return b};
 // the customer's screen: same on the contractor's phone and on their own
 const offer=(el,c,{yes,no})=>{const l=c.B;el.lang=BCP[l];el.className='c';el.replaceChildren();
- el.append(E('div','fr',null,E('span','',shop(c)),E('span','',T0(c,l))),...work(c,l));
+ el.append(E('div','fr',null,brand(shop(c),'',c.pro,l),E('span','',T0(c,l))),...work(c,l));
  if(c.L){if(c.A!==l&&c.L.some(i=>i.t))el.lastChild.before(E('p','or',fm('au',l).split(/[.。，]/)[0]+(l==='zh'?'。':'.')))}else if(c.A!==l&&c.o[0]!=='#')el.append(E('p','or',c.t?fm('au',l)+' '+c.o:''));
  el.append(E('div','pr',money(c.p,c.k,l)),facts(c,l));
  if(canSay){const h=E('button','hr');h.innerHTML=SP;h.append(fm('again',l));h.type='button';h.onclick=()=>speak(loud(c,l),l);el.append(E('div','',null,h))}
