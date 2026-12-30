@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free extra work slip for handymen and small contractors (change order form)</title>
+<meta name="description" content="A one-page change order form for small jobs. Fill it in on your phone or print it blank. Free, no email, no sign-up.">
+<link rel="canonical" href="https://coolschumi456-cell.github.io/txk-clean-waitlist/copy/slip/">
+<meta property="og:title" content="Free extra work slip for small jobs"><meta property="og:description" content="Fill it in or print it blank. No email, no sign-up."><meta property="og:image" content="https://coolschumi456-cell.github.io/txk-clean-waitlist/copy/slip/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png"><link rel="stylesheet" href="../page.css?1">
+<style>
+form{margin-top:22px}label{display:block;font-weight:600;font-size:16px;margin-top:14px}input,textarea,select{display:block;width:100%;font:inherit;font-size:18px;padding:13px 14px;border:2px solid #000;border-radius:12px;margin-top:6px;background:#fff;color:#000;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#sl{background:#ffdc2e;padding:26px 22px 28px;margin-top:30px;border-radius:14px}#sl .r{display:flex;justify-content:space-between;gap:18px;border-top:1px solid #0004;padding:11px 0;font-size:16px}#sl .r b{text-align:right;overflow-wrap:anywhere}
+#sl h3{font-size:30px;letter-spacing:-.025em;line-height:1.1;font-weight:800;margin:16px 0 4px;overflow-wrap:anywhere;min-height:33px}#pp{font-size:62px;font-weight:800;letter-spacing:-.045em;line-height:1.1;min-height:68px}
+#sl .sg{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}#sl .sg div{border-top:2px solid #000;padding-top:6px;font-size:14px}#sl .ag{font-size:16px;margin-top:16px}
+.hr{display:flex;justify-content:space-between;gap:16px;font-size:16px}
+@media print{@page{margin:14mm}.np{display:none!important}main{padding:0;max-width:none}#sl{border-radius:0;border:2px solid #000;background:#fff;margin:0;padding:26px}#sl .ln{display:block}body{background:#fff}}
+</style></head><body><main>
+<div class="hd np"><a href="../?s=slip">Yellow Copy</a><a href="../while-youre-here/">What handymen do</a></div>
+<div class="np"><h1>Extra work slip. Free.</h1>
+<p class="q">For when the customer adds something halfway through. One page: what it is, what it costs, who said yes. Some people call it a change order form.</p>
+<form id="f" autocomplete="on"><label>What’s extra<textarea id="w" rows="2" maxlength="300" placeholder="Swap the second faucet too"></textarea></label>
+<div class="two"><label>Price<input id="p" inputmode="decimal" maxlength="12" placeholder="140"></label><label>Extra days<input id="x" inputmode="numeric" maxlength="3" placeholder="0"></label></div>
+<label>When it’s paid<select id="y"><option>With the final bill</option><option>Before we start</option><option>When this part is done</option></select></label>
+<div class="two"><label>Your business<input id="b" maxlength="60" autocomplete="organization"></label><label>Your phone<input id="t" maxlength="24" inputmode="tel" autocomplete="tel"></label></div>
+<label>Customer<input id="c" maxlength="60" autocomplete="off"></label></form></div>
+<section id="sl" aria-label="The slip"><div class="hr"><b id="pb">Your business</b><span id="pd"></span></div><div class="hr"><span id="pt"></span><span id="pc"></span></div>
+<h3 id="pw"></h3><div id="pp"></div>
+<div class="r"><span>Extra days</span><b id="px"></b></div><div class="r"><span>When it’s paid</span><b id="py"></b></div><div class="r"></div>
+<p class="ag">I agree to this extra work at this price. It hasn’t started yet. It’s on top of what we already agreed.</p>
+<div class="sg"><div>Customer signature, date</div><div>Contractor signature, date</div></div></section>
+<div class="np"><button class="go" id="pr" type="button">Print or save as PDF</button><button class="go w" id="bl" type="button">Print a blank one</button>
+<h2>Faster than filling this in</h2><p>Say it instead. Yellow Copy hears “swap the second faucet, a hundred and forty” and fills the slip. The customer signs on your phone, or you put it straight on the bill. Free, no sign-up.</p><a class="go" href="../?s=slip">Say it on your phone</a>
+<h2>What to put on it</h2>
+<p><b>The job, in their words.</b> “Second faucet, upstairs bath” beats “plumbing”.</p><p><b>One number.</b> Include the parts, the trip to the store and your time, so the price doesn’t move later.</p><p><b>The extra time.</b> Write 0 if there is none. People argue about dates as much as money.</p><p><b>A yes before you start.</b> A signature, or a text back that says yes.</p>
+<p class="s" style="margin-top:26px">Nothing you type here is sent to us. It stays on this page. This is a plain form, not legal advice; some states ask for more in home improvement contracts, so check yours for bigger jobs.</p></div>
+</main><script>
+const $=i=>document.getElementById(i),up=()=>{const n=parseFloat($('p').value.replace(/[^\d.]/g,''));$('pw').textContent=$('w').value.trim()||$('w').placeholder;$('pp').textContent=n>0?'$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}):'$'+$('p').placeholder;$('px').textContent=$('x').value.trim()?'+'+(parseInt($('x').value)||0):'None';$('py').textContent=$('y').value;$('pb').textContent=$('b').value.trim()||'Your business';$('pt').textContent=$('t').value.trim();$('pc').textContent=$('c').value.trim();$('pd').textContent=new Date().toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'})};
+const hit=e=>{try{if(localStorage.shh_me||!/github\.io$/.test(location.hostname))return;fetch('https://abacus.jasoncameron.dev/hit/copy-stats/'+e,{keepalive:true}).catch(()=>{})}catch(x){}};
+$('f').oninput=$('y').onchange=up;$('f').onsubmit=e=>e.preventDefault();up();hit('page-slip');
+$('pr').onclick=()=>{hit('slip-print');print()};
+$('bl').onclick=()=>{hit('slip-blank');for(const i of['pw','pp','px','py','pb','pt','pc','pd'])$(i).textContent='';const o=$('sl').innerHTML,k=['Business','Customer'];$('pb').textContent='Business ______________________';$('pd').textContent='Date ______________';$('pt').textContent='Phone ________________________';$('pc').textContent='Customer ______________';$('pw').innerHTML='<span style="font-size:17px;font-weight:600">What’s extra</span><br>______________________________<br>______________________________';$('pp').textContent='$ ________';$('px').textContent='________';$('py').textContent='________________';print();up()};
+</script></body></html>
