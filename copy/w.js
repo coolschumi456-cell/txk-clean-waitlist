@@ -103,6 +103,8 @@ const CUR=['USD','CAD','GBP','EUR','AUD','NZD','MXN','BRL','PLN','TWD'];
 const money=(n,c,l)=>{try{return new Intl.NumberFormat(BCP[l],{style:'currency',currency:c,currencyDisplay:'narrowSymbol',maximumFractionDigits:n%1?2:0}).format(n)}catch(e){return c+' '+n}};
 const enc0=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const dec0=s=>{try{return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))))}catch(e){return null}};
-const hit=e=>{try{if(localStorage.shh_me||!/github\.io$/.test(location.hostname))return;fetch('https://abacus.jasoncameron.dev/hit/copy-stats/'+e,{keepalive:true}).catch(()=>{})}catch(x){}};
+// ?s=name tells us where a visit came from; the counter needs names of three letters or more
+const SRC=(location.search.match(/[?&]s=([a-z0-9]{2,12})(?=&|$)/)||[])[1];
+const hit=e=>{try{if(localStorage.shh_me||!/github\.io$/.test(location.hostname))return;for(const k of SRC?[e,e+'-'+SRC]:[e])fetch('https://abacus.jasoncameron.dev/hit/copy-stats/'+k,{keepalive:true}).catch(()=>{})}catch(x){}};
 const uil=()=>{const n=(navigator.language||'en').slice(0,2).toLowerCase();try{const s=localStorage.yc_ui;if(LG.includes(s))return s}catch(e){}return LG.includes(n)?n:'en'};
 const reach=(p,w,t)=>{if(w===2)return'https://line.me/R/share?text='+encodeURIComponent(t);const n=(p||'').replace(/[^\d+]/g,'');return w?'https://wa.me/'+n.replace(/\D/g,'').replace(/^00/,'')+'?text='+encodeURIComponent(t):`sms:${n}?&body=${encodeURIComponent(t)}`};
