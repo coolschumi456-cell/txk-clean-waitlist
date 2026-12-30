@@ -21,6 +21,11 @@ const resume=()=>{expire();if(cur==='home')dues()};
 addEventListener('pageshow',e=>{if(e.persisted)resume()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()});
 addEventListener('storage',async e=>{if(e.key==='yc_me')me=st.get('me',{});if(e.key==='yc_key'||e.key==='yc_trial'){await restore();if(cur==='pro')proPage();if(cur==='home')dues()}if(e.key==='yc_bills'&&cur==='home')dues()});
 const restore=async()=>{const k=st.get('key'),end=st.get('trial');pass=k?await verify(k):typeof end==='number'&&end>Date.now()?{end}:null;expire()};
+const unlock=async k=>{const p=await verify(k);if(!p)return'invalid';if(!st.set('key',k))return'nosave';pass=p;hit('unlock');expire();proPage()};
+// Buyers get a code by email, because mail apps rewrite links. A pasted link works too.
+const redeem=()=>{const x=E('input');x.id='code';x.maxLength=4e3;x.autocomplete=x.autocapitalize='off';x.spellcheck=false;
+ x.oninput=async()=>{const v=x.value.replace(/\s/g,''),m=v.match(/[\w-]+\.[\w-]{86}(?![\w-])/),e=m?await unlock(m[0]):v.length>20?'invalid':'';if(x.isConnected)$('perr').textContent=e?ui(e,A):''};
+ return E('label','line',ui('code',A),x)};
 const proPage=msg=>{
  const d=$('intro'),u=k=>ui(k,A),on=proOn();show('pro');$('pdone').textContent=u('dn');$('perr').textContent='';d.replaceChildren();
  if(msg)d.append(E('h2','',u(msg)));
@@ -29,10 +34,10 @@ const proPage=msg=>{
   const a=stamp();for(const [i,k]of ['lic','addr','web'].entries()){
    const x=E('input');x.id=k;x.maxLength=[60,160,120][i];x.value=a[i];x.autocomplete=['off','street-address','url'][i];if(i===2)x.inputMode='url';
    x.oninput=()=>{if(!proOn())return expire();a[i]=x.value;me.line=a;$('perr').textContent=st.set('me',me)?'':u('nosave')};d.append(E('label','line',i?u(k):fm(k,A),x))}
-  const b=E('button','b y',u('dn'));b.id='pgo';b.onclick=home;d.append(b);return}
+  const b=E('button','b y',u('dn'));b.id='pgo';b.onclick=home;if(!pass.n)d.append(redeem());d.append(b);return}
  const b=E('button','b y',u(PAY?'buy':'notify'));b.id='buy';
  b.onclick=()=>{if(PAY){hit('buy');location.href=PAY;return}history.pushState({v:'about'},'',location.pathname+location.search);show('about');$('we').focus();$('wf').scrollIntoView()};
- d.append(E(msg?'p':'h2','',u('lead')),E('ul','',null,...['p1a','p2a','p3a'].map(k=>E('li','',u(k)))),E('p','price','US$97'),E('p','',u('year')),b)};
+ d.append(E(msg?'p':'h2','',u('lead')),E('ul','',null,...['p1a','p2a','p3a'].map(k=>E('li','',u(k)))),E('p','price','US$97'),E('p','',u('year')),b,redeem())};
 const proRoute=async h=>{
  if(h==='#pro'){if(!proOn())hit('pro');proPage();return}
  history.replaceState(null,'',location.pathname+location.search);
@@ -40,8 +45,7 @@ const proRoute=async h=>{
   if(!proOn()&&st.get('trial')==null&&!st.get('key')){
    const end=Date.now()+14*DAY;if(!st.set('trial',end))return proPage('nosave');pass={end};hit('paid');expire()}
   return proPage(!proOn()?'used':pass.n?'':'on')}
- const k=h.slice(3),p=await verify(k);if(!p)return proPage('invalid');
- if(!st.set('key',k))return proPage('nosave');pass=p;hit('unlock');expire();proPage()};
+ const e=await unlock(h.slice(3));if(e)proPage(e)};
 const proHash=h=>h==='#pro'||h==='#paid'||h.startsWith('#k=');
 $('pdone').onclick=()=>home();
 
