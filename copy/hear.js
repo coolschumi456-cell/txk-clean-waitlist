@@ -37,3 +37,19 @@ const hear=(raw,l)=>{let t=' '+raw.replace(/\s+/g,' ').trim()+' ',d=0,p=0,k=null
   if(r){p=r.p;k=r.k;sure=r.s;t=t.slice(0,r.a)+' , '+t.slice(r.b).replace(/^\s(?:in total|en total|total|flat|even|all in|cash)(?=[\s,.;!])/i,'')}}
  t=t.replace(/\s*[,，、。;；]\s*(?=[,，、。;；\s]*[,，、。;；])/g,'').replace(/\s+([,.;，。])/g,'$1').replace(/\s+/g,' ').replace(/^[\s,，.。;；、:]+|[\s,，.。;；、:]+$/g,'').replace(/\s(?:and|plus|y|e|i|et|und|for|por|za|pour|für)$/i,'').replace(/^(?:for|to|por|para)\s/i,'').trim();
  return{t:t?t[0].toUpperCase()+t.slice(1):'',p,d:Math.min(d,365),k,s:sure}};
+const UN='x|by|por|%|percent|por ciento|feet|foot|ft|inch|inches|in|square|yards?|pies?|pulgadas?|metros?|meters?|cm|mm|m|pieds?|pouces?|mètres?|meter|stopy|cali|metr|sheets?|pieces?|piezas?|bags?|boxes|cajas|gallons?|galones|amps?|amperios?|volts?|voltios?|watts?|hours?|hrs?|horas?|years?|a[nñ]os?|psi|gauge|btus?|tons?|lbs?|linear|lineal|rooms?|cuartos|coats?|manos';
+// "paint 800, two doors 450": one line for each price. Works price-first too
+const wdig=(raw,l,all)=>{const t=raw.normalize('NFC'),f=flat(t);if(!WN[l]||f.length!==t.length)return raw;let x='',o=0;for(const m of f.matchAll(WN[l])){const n=wnum(m[0],l),e=m.index+m[0].length;if(!(all&&n>=40||/^\s?(?:dollars?|bucks|dolares|usd)\b/.test(f.slice(e))))continue;x+=t.slice(o,m.index)+n;o=e}return x+t.slice(o)};
+const hearq=(raw,l,again)=>{if(!again)raw=wdig(raw,l);const s=' '+raw.replace(/\s+/g,' ').trim()+' ',H=[],Q='(?:\\d{1,3}(?:[ \\u00a0.,]\\d{3})+(?:[.,]\\d{1,2})?|\\d+(?:[.,]\\d{1,2})?k?)',W=MO.map(m=>m[1]).join('|');const ea=e=>{const x=s.slice(e).match(EA);return x?e+x[0].length:e};let m,r,cash=1;
+ if(l==='zh'){r=/(?:US\$|NT\$|\$)?\s*(?:\d[\d,]*(?:\.\d+)?|[零〇一二兩两三四五六七八九十百千萬万]{2,})\s*[萬万千]?\s*(?:塊錢|块钱|塊|块|元|美金|美元|台幣|台币)(?:美金|美元|台幣|台币)?/g;while(m=r.exec(s))H.push([m.index,r.lastIndex]);
+  if(!H.length){cash=0;r=/(?:US\$|NT\$|\$)?\s*(?:\d{2,}[\d,]*(?:\.\d+)?|[一二兩两三四五六七八九][零〇一二兩两三四五六七八九十百千萬万]*[百千萬万][零〇一二兩两三四五六七八九十百千萬万]*)(?=[\s，,。、；;])/g;while(m=r.exec(s))H.push([m.index,r.lastIndex])}}
+ else{r=new RegExp(`\\s(?:(?:${W})\\s?${Q}(?![\\d])(?:\\s(?:dollars?|d[oó]lares|bucks|euros?))?|${Q}\\s?(?:${W})(?=[\\s,.;!]))`,'giu');while(m=r.exec(s))H.push([m.index,ea(r.lastIndex)]);
+  if(!H.length){cash=0;r=new RegExp(`\\s(${Q})(?=[\\s,.;!])(?!\\s?(?:${UN})[\\s,.;])`,'giu');while(m=r.exec(s))if(num(m[1])>=40)H.push([m.index,ea(r.lastIndex)])}}
+ // prices said as words, once there are no digits to go by
+ if(!H.length&&!again){const x=wdig(raw,l,1);if(x!==raw)return hearq(x,l,1)}
+ if(!H.length)return[hear(raw,l)];
+ const first=/\p{L}{2}/u.test(s.slice(0,H[0][0]).replace(/(?:^|\s)(?:for|por|para|za|pour|für)(?=\s|$)/giu,''));if(H.length<2&&!(first&&cash))return[hear(raw,l)];const P=H.map((h,i)=>first?s.slice(i?H[i-1][1]:0,h[1]):s.slice(h[0],i<H.length-1?H[i+1][0]:s.length));
+ // words after the last price: a new job whose price is still coming, or just "takes two days"
+let xd=0;if(first){const w=s.slice(H[H.length-1][1]).replace(/^[\s,.;，。、；]+/,''),h=hear(w,l),t=h.t||'',loc=/^(?:in|on|at|for|with|from|to|of|by|per|including|includes?|en|para|por|con|de|del|desde|incluye|em|no|na|com|w|we|na|do|z|za|dans|avec|pour|sur|au|aux|im|mit|für|am|auf|包含|含)(?=\s|$|[\u4e00-\u9fff])/iu.test(w),pol=/^(?:thanks?|thank you|please|okay|ok|gracias|por favor|obrigad[oa]|dzi[eę]kuj[eę]|merci|danke|bitte|要|謝謝|麻煩|需要|大概)/iu.test(w);
+ if(cash&&!loc&&!pol&&(l==='zh'?t.length>2:t.split(' ').length>1))P.push(w);else if(loc||t&&!pol&&!h.d)P[P.length-1]+=' '+w;else xd=h.d||0}
+ return P.map(x=>{const h=hear(x.replace(/^[\s,.;，。、；]+/,'').replace(/^(?:and|then|also|plus|next|to|y|e|luego|después|también|depois|também|i|potem|et|puis|aussi|und|dann|還有|再來|然後|加上|再)\s*(?=[\s\p{L}])/iu,(a)=>/^[a-zà-ÿ]/i.test(a)&&!/\s$/.test(a)?a:''),l);return h}).map((h,i,a)=>{if(xd&&i===a.length-1)h.d=xd;return h}).filter(h=>h.t||h.p)};
