@@ -3,7 +3,10 @@
   function hit(event) {
     try {
       if (localStorage.shh_me || !/github\.io$/.test(location.hostname) || self !== top) return;
-      fetch('https://abacus.jasoncameron.dev/hit/reno-stats/' + event, { keepalive: true }).catch(() => {});
+      const from = (new URLSearchParams(location.search).get('s') || '').replace(/[^a-z0-9]/g, '').slice(0, 8);
+      for (const name of from ? [event, event + '-' + from] : [event]) {
+        fetch('https://abacus.jasoncameron.dev/hit/reno-stats/' + name, { keepalive: true }).catch(() => {});
+      }
     } catch {}
   }
   hit('open');
