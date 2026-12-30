@@ -1,6 +1,6 @@
-// Replace the test public key before selling. Sign the base64url text, not the decoded JSON.
+// Signed links are made with the private key kept off this site. Sign the base64url text, not the decoded JSON.
 const PAY='';
-const PUB={kty:'EC',crv:'P-256',x:'3D6obSeT3F-lzJSFUSGDtvCtprKkkEKQPaL4EY6T73c',y:'Wi54Yhmi9kgmqQUOOcwmUTvitVVcOnNgs_0ywFBmr9g'};
+const PUB={kty:'EC',crv:'P-256',x:'pyooX-_aLZM68u2dcO1wza-cL3wocOa2az6qG7bLmFU',y:'od1U06bR6AJ4jUA33M9I4AouO-z2W52E91SKTB1OuZw'};
 const DAY=86400000;
 const verify=async token=>{try{
  if(typeof token!=='string'||!/^[\w-]{1,2048}\.[\w-]{85}[AQgw]$/.test(token))return null;
