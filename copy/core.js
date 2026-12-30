@@ -3,6 +3,8 @@ const SP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12.5
 const B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 // one extra, packed. The code is a fingerprint of exactly this string.
 const sum=L=>Math.round(L.reduce((a,i)=>a+(+i.p||0),0)*100)/100;
+// "#4 rebar" is the contractor's own words, not one of our list codes
+const hs=s=>{if(!s||s[0]!=='#')return s;try{if(item(s.slice(1),'en').length)return s}catch(e){}return'\uff03'+s.slice(1)};
 const KEY=['id','A','B','o','t','p','k','x','y','f','co','ph','w','n','d'];
 const packc=c=>enc0(c.L?[3,...KEY.map(k=>c[k]),c.L.map(i=>[i.o,i.t||'',i.p]),c.dp||0]:[2,...KEY.map(k=>c[k])]);
 const openc=s=>{const a=dec0(s||'');if(!Array.isArray(a)||a[0]!==2&&a[0]!==3)return null;const c={};KEY.forEach((k,i)=>c[k]=a[i+1]);if(a[0]===3){const L=a[KEY.length+1];if(!Array.isArray(L)||!L.length||L.length>40)return null;c.L=[];for(const q of L){if(!Array.isArray(q)||typeof q[0]!=='string'||!(+q[2]>=0))return null;if(q[0][0]==='#')try{item(q[0].slice(1),'en').length}catch(e){return null}c.L.push({o:q[0].slice(0,300),t:String(q[1]||'').slice(0,300),p:+q[2]})}c.o='';c.p=sum(c.L);c.dp=Math.max(0,Math.min(c.p,+a[KEY.length+2]||0))}const n=+c.p;if(!LG.includes(c.A)||!LG.includes(c.B)||!CUR.includes(c.k)||!(n>0)||typeof c.o!=='string'||isNaN(Date.parse(c.d)))return null;if(c.o[0]==='#'){try{item(c.o.slice(1),'en').length}catch(e){return null}}c.p=n;c.x=Math.max(0,Math.min(365,+c.x||0));for(const k of['f','co','ph','n','t','id'])c[k]=String(c[k]||'').slice(0,600);return c};
