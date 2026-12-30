@@ -87,6 +87,7 @@ owes:'Who owes you|Quién le debe|Quem deve a você|Kto zalega z płatnością|Q
 since:'Sent {D} ago|Se envió hace {D}|Enviada há {D}|Wysłano {D} temu|Envoyé il y a {D}|Vor {D} gesendet|{D}前傳出',
 today:'Sent today|Enviada hoy|Enviada hoje|Wysłano dzisiaj|Envoyé aujourd’hui|Heute gesendet|今天傳出',
 paid:'Paid|Pagado|Pago|Zapłacono|Payé|Bezahlt|已收款',
+unsent:'Not sent? Remove|¿No enviada? Quitar|Não enviada? Remover|Nie wysłano? Usuń|Pas envoyée ? Retirer|Nicht gesendet? Entfernen|沒送出？移除',
 lead:'See who still owes you and send a quick reminder.|Vea quién le debe y mándele un recordatorio.|Veja quem ainda deve e envie um lembrete.|Sprawdź, kto zalega z płatnością, i wyślij przypomnienie.|Repérez les impayés et relancez vos clients.|Offene Beträge sehen und kurz an die Zahlung erinnern.|一眼看出誰還沒付，按一下就能提醒。',
 p1a:'Text the original bill or send it on WhatsApp.|Reenvíe la cuenta por mensaje o WhatsApp.|Reenvie a conta por SMS ou WhatsApp.|Wyślij rachunek ponownie SMS-em lub przez WhatsApp.|Renvoyez le récapitulatif par SMS ou WhatsApp.|Abrechnung per SMS oder WhatsApp erneut senden.|用簡訊或 WhatsApp 傳原本的帳單。',
 p2a:'Put your license number, address and website on every copy.|Ponga su número de licencia, dirección y sitio web en cada copia.|Inclua licença, endereço e site em cada cópia.|Dodaj numer licencji, adres i stronę do każdej kopii.|Ajoutez votre numéro de licence, votre adresse et votre site sur chaque copie.|Lizenznummer, Adresse und Website auf jeder Kopie.|每張都印上執照號碼、地址和網站。',

@@ -62,8 +62,8 @@ const sendBill=(data,ok,to,w,t)=>{
  if(!st.set('bills',[b,...bills()])){const e=$(cur==='bv'?'be':'he');e.hidden=false;e.textContent=ui('nosave',A);return}
  dues();deliver(reach(to,w,t+' '+u));if(cur==='bv')setTimeout(()=>{if(cur==='bv')home()},1200)};
 function deliver(url){location.href=url}
-const settleBill=q=>{if(!proOn())return expire();const L=bills(),b=L.find(x=>x.u===q.u&&x.t===q.t);
- if(b&&!b.paid){b.paid=Date.now();if(!st.set('bills',L)){$('he').hidden=false;$('he').textContent=ui('nosave',A);return}}list()};
+const settleBill=(q,unsent)=>{if(!proOn())return expire();const L=bills(),b=L.find(x=>x.u===q.u&&x.t===q.t);
+ if(b&&!b.paid){if(unsent)L.splice(L.indexOf(b),1);else b.paid=Date.now();if(!st.set('bills',L)){$('he').hidden=false;$('he').textContent=ui('nosave',A);return}}list()};
 const remind=(q,w)=>{if(!proOn())return expire();const msg=fm('rem',q.l).replace('{F}',()=>q.f).replace('{A}',()=>money(q.due,q.k,q.l));
  hit('remind');deliver(reach(q.to,w,msg+' '+q.u))};
 const dues=(m=latest())=>{
@@ -72,6 +72,6 @@ const dues=(m=latest())=>{
  const amt=(p,k)=>(amounts.size>1?k+' ':'')+money(p,k,A),b=E('button','due',null,E('b','',ui('owes',A)),E('strong','',[...amounts].map(([k,v])=>amt(v/100,k)).join(' · ')||money(0,K,A)),E('small','',ui('icu',A)+' · '+new Set(L.map(x=>x.n)).size+' · Pro ›'));
  b.onclick=()=>location.hash='pro';d.append(b);if(!proOn())return;
  for(const q of L){
-  const days=Math.max(0,Math.floor((Date.now()-q.t)/DAY)),a=E('button','t',ui('stx',A)),w=E('button','t',ui('swa',A)),p=E('button','t mark',ui('paid',A));
-  for(const x of[a,w])x.setAttribute('aria-label',ui('remind',A)+' · '+x.textContent+' · '+q.n);a.onclick=()=>remind(q,0);w.onclick=()=>remind(q,1);p.onclick=()=>settleBill(q);
-  d.append(E('article','',null,E('div','who',null,E('b','',q.n),E('strong','',amt(q.due,q.k))),E('p','fl',days?ui('since',A).replace('{D}',dys(days,A)):ui('today',A)),E('div','lk',null,a,w,p)))}};
+  const days=Math.max(0,Math.floor((Date.now()-q.t)/DAY)),a=E('button','t',ui('stx',A)),w=E('button','t',ui('swa',A)),p=E('button','t mark',ui('paid',A)),u=E('button','t',ui('unsent',A));
+  for(const x of[a,w])x.setAttribute('aria-label',ui('remind',A)+' · '+x.textContent+' · '+q.n);a.onclick=()=>remind(q,0);w.onclick=()=>remind(q,1);p.onclick=()=>settleBill(q);u.onclick=()=>settleBill(q,1);
+  d.append(E('article','',null,E('div','who',null,E('b','',q.n),E('strong','',amt(q.due,q.k))),E('p','fl',days?ui('since',A).replace('{D}',dys(days,A)):ui('today',A),' · ',u),E('div','lk',null,a,w,p)))}};
