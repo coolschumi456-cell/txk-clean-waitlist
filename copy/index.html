@@ -2,10 +2,10 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Yellow Copy</title><meta name="description" content="Say the job and the prices out loud. The customer reads it in their language and signs. Extra work and the bill hang under the same quote.">
-<meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-title" content="Yellow Copy"><link rel="icon" href="icon.png?20"><link rel="apple-touch-icon" href="icon.png?20">
+<meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-title" content="Yellow Copy"><link rel="icon" href="icon.png?21"><link rel="apple-touch-icon" href="icon.png?21">
 <link rel="canonical" href="https://coolschumi456-cell.github.io/txk-clean-waitlist/copy/">
 <meta property="og:title" content="Yellow Copy"><meta property="og:description" content="Say the job and the prices out loud. The customer reads it in their language and signs."><meta property="og:image" content="https://coolschumi456-cell.github.io/txk-clean-waitlist/copy/og.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="app.css?20">
+<link rel="stylesheet" href="app.css?21">
 <style>
 #app{min-height:100dvh;background:#fff;position:relative}.v{min-height:100dvh;padding:max(10px,env(safe-area-inset-top)) var(--s) 40px;max-width:600px;margin:0 auto}
 #home{display:flex;flex-direction:column;padding-bottom:0}
@@ -49,6 +49,7 @@ h2{font-size:30px;line-height:1.1;font-weight:700;letter-spacing:-.015em;margin:
 #first .lk a,#about .t{font-size:16px}#first .lk a{min-width:48px;justify-content:center}a.t{display:inline-flex;align-items:center}#about>a.t{font-size:19px;font-weight:700}
 .qi textarea,.qi small,.lg label,#dock>*{min-width:0}.gh{flex-wrap:wrap}#qz{flex-wrap:wrap}.r:has(.sp){flex-wrap:wrap}
 #side{display:none}
+.inv{white-space:pre-line;font-size:17px;line-height:1.35;border:1px solid var(--ln);border-radius:12px;padding:12px 14px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;margin-bottom:4px}.fb{width:100%;font:inherit;font-size:16px;padding:10px}#jt b:last-child{font-variant-numeric:tabular-nums}
 @media(min-width:900px){body{background:#fff}#wrap{display:grid;grid-template-columns:1fr 440px;max-width:1120px;margin:0 auto;min-height:100vh}#side{display:flex;flex-direction:column;justify-content:center;padding:40px 72px 40px 40px;position:sticky;top:0;height:100vh}#side p{font-size:46px;line-height:1.08;font-weight:700;letter-spacing:-.025em;text-wrap:balance}:lang(zh) #side p{letter-spacing:0;font-size:40px;line-height:1.2}#qr{display:flex;gap:20px;align-items:center;margin-top:44px}#qr svg{width:148px;height:148px;flex:none}#qr span{max-width:210px;font-size:18px}#app{border-left:1px solid var(--ln);border-right:1px solid var(--ln);--s:26px}#first h1{display:none}}
 </style></head>
 <body><div id="wrap"><div id="side"><p id="d1"></p><div id="qr" aria-hidden="true"></div></div><main id="app">
@@ -60,6 +61,7 @@ h2{font-size:30px;line-height:1.1;font-weight:700;letter-spacing:-.015em;margin:
 <section id="chk" class="v" hidden><div class="bar"><button class="t" data-back type="button"></button><button class="t" id="again" type="button"></button></div>
 <label class="fl" for="txt" id="wht"></label><textarea id="txt" rows="1" maxlength="220"></textarea>
 <div id="pz"><select id="cur"></select><input id="pr" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+<div class="r"><label for="jb" id="jbl"></label><input id="jb" inputmode="decimal" autocomplete="off" placeholder="0"></div><div class="r" id="jt" hidden><b></b><b></b></div>
 <div class="r"><span id="dl"></span><div class="sp"><button id="dm" type="button" aria-label="-1">&minus;</button><output id="dx">0</output><button id="dp" type="button" aria-label="+1">+</button></div></div>
 <div class="two" role="group" id="pay"><button type="button" data-y="e"></button><button type="button" data-y="b"></button></div>
 <div id="th"><p class="fl" id="trd"></p><p id="tx"></p><p id="bk" hidden></p><button class="hr" id="hear" type="button"></button></div>
@@ -86,7 +88,7 @@ h2{font-size:30px;line-height:1.1;font-weight:700;letter-spacing:-.015em;margin:
 <section id="send" class="v" hidden><div class="bar"><button class="t" data-back type="button"></button></div><h2 id="sh"></h2><p id="sp"></p><div class="r"><label for="cn" id="cnl"></label><input id="cn" list="ppl" autocomplete="off" maxlength="60"></div><div class="r"><label for="cp" id="cpl"></label><input id="cp" type="tel" autocomplete="off" maxlength="24"></div><p class="er" id="ser" role="alert"></p><div class="gx"><button class="b" id="stx" type="button"></button><button class="b o" id="swa" type="button"></button><button class="t" id="ltr" type="button"></button></div></section>
 <section id="one" class="v" hidden><div class="bar"><button class="t" data-back type="button"></button></div><div id="od"></div></section>
 <section id="pro" class="v" hidden><div class="bar"><button type="button" class="t" id="pdone"></button><b>Yellow Copy Pro</b></div><div id="intro"></div><p id="perr" class="er" role="alert"></p></section>
-<section id="about" class="v" hidden><div class="bar"><button class="t" data-back type="button"></button></div><h2>Yellow Copy</h2><div id="ap"></div><a class="t" href="#pro">Yellow Copy Pro</a><form id="wf"><p id="wh"></p><div class="r"><label for="we" id="wel"></label><input id="we" type="email" required autocomplete="email"></div><p class="er" id="wo" role="status"></p><button class="b" id="wb"></button></form><p style="margin-top:22px"><a href="../privacy/" id="pv" style="color:#000"></a> <a class="t" href="slip/" lang="en">Paper slip</a></p></section>
+<section id="about" class="v" hidden><div class="bar"><button class="t" data-back type="button"></button></div><h2>Yellow Copy</h2><div id="ap"></div><a class="t" href="#pro">Yellow Copy Pro</a><form id="wf"><p id="wh"></p><div class="r"><label for="we" id="wel"></label><input id="we" type="email" required autocomplete="email"></div><p class="er" id="wo" role="status"></p><button class="b" id="wb"></button></form><p style="margin-top:22px"><a href="../privacy/" id="pv" style="color:#000"></a> <a class="t" href="slip/" lang="en">Paper slip</a> <a class="t" href="jobber/" lang="en">Using Jobber?</a> <a class="t" href="quickbooks/" lang="en">Using QuickBooks?</a></p></section>
 </main></div>
-<script src="w.js?20"></script><script src="core.js?20"></script><script src="hear.js?20"></script><script src="move.js?20"></script><script src="pro.js?20"></script><script src="app.js?20"></script>
+<script src="w.js?21"></script><script src="core.js?21"></script><script src="hear.js?21"></script><script src="move.js?21"></script><script src="pro.js?21"></script><script src="app.js?21"></script>
 </body></html>
