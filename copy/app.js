@@ -1,16 +1,17 @@
 const st={get(k,d){try{const v=localStorage['yc_'+k];return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage['yc_'+k]=JSON.stringify(v);return 1}catch(e){return 0}}};
 let pending=null;const warn=E('p','er'),saved=()=>{pending=null;warn.hidden=true};warn.hidden=true;warn.setAttribute('role','alert');warn.style.cssText='position:sticky;top:0;z-index:1;background:#fff;padding:8px var(--s)';$('app').prepend(warn);
 const recs=()=>{if(pending)return pending;try{return JSON.parse(localStorage.yc2||'[]')}catch(e){return[]}},keep=L=>{try{localStorage.yc2=JSON.stringify(L);saved()}catch(e){pending=L;warn.textContent=ui('nosave',A);warn.hidden=false}};
-let A=(()=>{const a=st.get('A');return LG.includes(a)?a:uil()})(),B=(()=>{const b=st.get('B');return LG.includes(b)?b:A==='en'?'es':'en'})();
+let A=(()=>{const a=st.get('A');return LG.includes(a)?a:uil()})(),B=(()=>{const b=st.get('B');return LG.includes(b)?b:'en'})();
 const guess=()=>{const r=(navigator.language||'').split('-')[1],m={US:'USD',CA:'CAD',GB:'GBP',AU:'AUD',NZ:'NZD',TW:'TWD',BR:'BRL',PL:'PLN',DE:'EUR',FR:'EUR',ES:'EUR',IE:'EUR',AT:'EUR',PT:'EUR'};return m[(r||'').toUpperCase()]||'USD'};
 let W0=dec0((location.hash.match(/#w=([\w-]+)/)||[])[1]||''),K=CUR.includes(st.get('k'))?st.get('k'):guess(),me=st.get('me',{}),TW=()=>A==='zh'&&B==='zh',LN=()=>K==='TWD'||A==='zh'&&/TW/i.test(navigator.language||''),ex=l=>TW()?'客廳多兩個插座，三千六百元，多一天':ui('ex',l),c=null,cur='home',G='';
 const cm=l=>l==='zh'?'，':', ',dt=l=>l==='zh'?'。':'. ',low=s=>s?s[0].toUpperCase()+s.slice(1):s,lang=(l,u)=>{try{return new Intl.DisplayNames([BCP[u]],{type:'language'}).of(l==='zh'?'zh':l)}catch(e){return l}};
 const own={en:'English',es:'Español',pt:'Português',pl:'Polski',fr:'Français',de:'Deutsch',zh:'中文'};
 const V=['home','lis','chk','quo','pick','me','cust','voice','send','one','bv','imp','old','about','pro'];
 // two things to do here: price a whole job, or add an extra to one
-let M=st.get('m')||(W0?'x':'q'),fq=0,pre=null;
+const M0=()=>st.get('m')||(W0||/[?&]s=(jobber|qbo|slip|while)/.test(location.search)?'x':'q');
+let M=M0(),fq=0,pre=null;
 const show=v=>{cur=v;for(const x of V)$(x).hidden=x!==v;scrollTo(0,0);document.querySelector('meta[name=theme-color]').content=v==='cust'||v==='voice'?'#ffdc2e':'#ffffff'};
-const go=v=>{history.pushState({v},'');show(v)},home=()=>{if(canSay)speechSynthesis.cancel();if(/#r=/.test(location.hash)||proHash(location.hash))history.replaceState(null,'',location.pathname+location.search);pre=null;fq=0;M=st.get('m')||(W0?'x':'q');show('home');words()};
+const go=v=>{history.pushState({v},'');show(v)},home=()=>{if(canSay)speechSynthesis.cancel();if(/#r=/.test(location.hash)||proHash(location.hash))history.replaceState(null,'',location.pathname+location.search);pre=null;fq=0;M=M0();show('home');words()};
 addEventListener('popstate',()=>{stopRec();if(proHash(location.hash))proRoute(location.hash);else home()});
 // ---- words on the screen
 const words=()=>{const u=A,T=(i,k)=>$(i).textContent=ui(k,u);document.documentElement.lang=BCP[u];
