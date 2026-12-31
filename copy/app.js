@@ -57,8 +57,8 @@ $('exh').onclick=()=>{hit('demo');speak(ex(B),B)};
 // ---- check it
 const rid=()=>[...crypto.getRandomValues(new Uint8Array(5))].map(x=>x.toString(36).padStart(2,'0')).join('').slice(0,8);
 // what this customer has already agreed to pay, so an extra can show the new total too
-const sofar=(n,k)=>{let t=0,on=0;if(n)for(const q of recs().filter(r=>r.s>0).map(r=>openc(r.c)).filter(q=>q&&q.n===n&&q.k===k&&Date.now()-Date.parse(q.d)<7776e6).sort((a,b)=>a.d.localeCompare(b.d))){if(q.L||on&&!q.b)t+=q.p;else if(q.b)t=q.b+q.p;on=on||q.L||q.b}return on?Math.round(t*100)/100:0};
-let hb=0;const jnew=()=>{const j=$('jt');j.hidden=!(c.b>0&&c.p>0);if(j.hidden)return;j.children[0].textContent=fm('jn',A);j.children[1].textContent=money(grand(c),c.k,A)},jset=()=>{if(!hb){c.b=sofar(c.n,c.k);$('jb').value=c.b||''}jnew()};
+const sofar=(n,k)=>{let t=0,on=0,N=0,S=0,D=0;if(n)for(const q of recs().filter(r=>r.s>0).map(r=>openc(r.c)).filter(q=>q&&q.n===n&&q.k===k&&Date.now()-Date.parse(q.d)<7776e6).sort((a,b)=>a.d.localeCompare(b.d))){if(q.L){t+=q.p;on=1}else if(q.b||on){if(q.b&&Math.abs(q.b-t)>.005)[N,S,D]=q.h||[0,0,0];t=(q.b||t)+q.p;N++;S+=q.p;D+=q.x;on=1}}const c2=x=>Math.round(x*100)/100;return on?{t:c2(t),h:N?[N,c2(S),D]:null}:{t:0,h:null}};
+let hb=0;const jnew=()=>{const j=$('jt');j.hidden=!(c.b>0&&c.p>0);if(j.hidden)return;j.children[0].textContent=fm('jn',A);j.children[1].textContent=money(grand(c),c.k,A)},jset=()=>{if(!hb){const s=sofar(c.n,c.k);c.b=s.t;c.h=s.h;$('jb').value=c.b||''}jnew()};
 let typ=0,kp=0,kd=0,hp=0,hd=0,wait=null;const fresh=(t,p,d,k)=>{t=hs(t);typ=hp=hd=0;kp=p>0;kd=d>0;wait=null;c={id:rid(),A,B,o:t,t:'',p:p||0,k:k||K,x:d||0,y:'e',n:'',w:0};const last=recs().find(r=>r.c),q=last&&openc(last.c);if(pre){c.n=pre.n;c.to=pre.to;pre=null}else if(q&&Date.now()-Date.parse(q.d)<36e5*10){c.n=q.n;c.to=last.to}$('txt').value=t[0]==='#'?item(t.slice(1),A):t;$('pr').value=p||'';$('cur').value=c.k;$('dx').textContent=c.x;$('ce').textContent='';$('adn').value=c.n;$('adr').hidden=!c.n;hb=0;jset();names();pay();sayit()};
 const pay=()=>{for(const b of $('pay').children)b.setAttribute('aria-pressed',b.dataset.y===c.y)};
 const size=()=>{const t=$('txt');t.style.height='auto';t.style.height=t.scrollHeight+'px'};
@@ -77,7 +77,7 @@ const typed=()=>{const h=hear($('txt').value,A),raw=$('txt').value.trim(),sure=h
  return(sure||!h.p)&&(h.p&&!hp||h.d&&!hd)?h:null};
 const settle=()=>{if(!typ)return;typ=0;clearTimeout(tm);const h=typed();if(h&&h.t){$('txt').value=h.t;kp=kp||h.p>0;kd=kd||h.d>0}size();sayit()};
 $('txt').onblur=settle;$('txt').oninput=()=>{typ=1;size();typed();clearTimeout(tm);turn++;tm=setTimeout(sayit,700)};$('txt').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}};
-$('pr').oninput=()=>{hp=1;c.p=num($('pr').value);$('ce').textContent='';jnew()};$('cur').onchange=e=>{K=c.k=e.target.value;st.set('k',K);jset()};$('jb').oninput=()=>{hb=1;c.b=num($('jb').value)||0;jnew()};
+$('pr').oninput=()=>{hp=1;c.p=num($('pr').value);$('ce').textContent='';jnew()};$('cur').onchange=e=>{K=c.k=e.target.value;st.set('k',K);jset()};$('jb').oninput=()=>{hb=1;c.b=num($('jb').value)||0;const s=sofar(c.n,c.k);c.h=s.t===c.b?s.h:null;jnew()};
 $('dm').onclick=()=>{hd=1;$('dx').textContent=c.x=Math.max(0,c.x-1)};$('dp').onclick=()=>{hd=1;$('dx').textContent=c.x=Math.min(365,c.x+1)};
 $('pay').onclick=e=>{const b=e.target.closest('button');if(b){c.y=b.dataset.y;pay()}};$('hear').onclick=()=>speak(loud(c,B),B);
 $('typ').onclick=()=>{if(M==='q'){hit('typeq');qnew();addq([{o:'',t:'',p:null}]);go('quo');qdraw();qf(0);return}hit('type');fresh('',0,0);go('chk');size();$('txt').focus()};
