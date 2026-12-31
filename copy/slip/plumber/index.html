@@ -177,7 +177,7 @@ for(const button of jobs)button.onclick=()=>{
 $('f').oninput=$('y').onchange=up;
 $('f').onsubmit=e=>e.preventDefault();
 up();
-const hit=e=>{try{if(localStorage.shh_me||!/github\.io$/.test(location.hostname))return;fetch('https://abacus.jasoncameron.dev/hit/copy-stats/'+e,{keepalive:true}).catch(()=>{})}catch(x){}};
+const hit=e=>{try{if(localStorage.shh_me||!/github\.io$/.test(location.hostname))return;const s=(location.search.match(/[?&]s=([a-z0-9]{3,12})(?=&|$)/)||[])[1];for(const k of s?[e,e+'-'+s]:[e])fetch('https://abacus.jasoncameron.dev/hit/copy-stats/'+k,{keepalive:true}).catch(()=>{})}catch(x){}};
 hit('page-slip-plumber');
 $('pr').onclick=()=>{up();if(!$('f').reportValidity())return;hit('slip-plumber-print');$('sl').classList.remove('blank');print()};
 $('bl').onclick=()=>{hit('slip-plumber-blank');$('sl').classList.add('blank');print()};
