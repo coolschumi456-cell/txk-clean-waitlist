@@ -34,10 +34,10 @@ const proPage=msg=>{
   const a=stamp();for(const [i,k]of ['lic','addr','web'].entries()){
    const x=E('input');x.id=k;x.maxLength=[60,160,120][i];x.value=a[i];x.autocomplete=['off','street-address','url'][i];if(i===2)x.inputMode='url';
    x.oninput=()=>{if(!proOn())return expire();a[i]=x.value;me.line=a;$('perr').textContent=st.set('me',me)?'':u('nosave')};d.append(E('label','line',i?u(k):fm(k,A),x))}
-  const b=E('button','b y',u('dn'));b.id='pgo';b.onclick=home;if(!pass.n)d.append(redeem());d.append(b);return}
+  const b=E('button','b y',u('dn'));b.id='pgo';b.onclick=leave;if(!pass.n)d.append(redeem());d.append(b);return}
  const b=E('button','b y',u(PAY?'buy':'notify'));b.id='buy';
  b.onclick=()=>{if(PAY){hit('buy');location.href=PAY;return}history.pushState({v:'about'},'',location.pathname+location.search);show('about');$('we').focus();$('wf').scrollIntoView()};
- d.append(E(msg?'p':'h2','',u('lead')),E('ul','',null,...['p1a','p2a','p3a'].map(k=>E('li','',u(k)))),E('p','price','US$97'),E('p','',u('year')),E('p','fl',u('cov')),b,redeem())};
+ d.append(E(msg?'p':'h2','',u('lead')),E('ul','',null,...['p0a','p1a','p2a','p3a'].map(k=>E('li','',u(k)))),E('p','price','US$97'),E('p','',u('year')),E('p','fl',u('cov')),b,redeem())};
 const proRoute=async h=>{
  if(h==='#pro'){if(!proOn())hit('pro');proPage();return}
  history.replaceState(null,'',location.pathname+location.search);
@@ -47,7 +47,12 @@ const proRoute=async h=>{
   return proPage(!proOn()?'used':pass.n?'':'on')}
  const e=await unlock(h.slice(3));if(e)proPage(e)};
 const proHash=h=>h==='#pro'||h==='#paid'||h.startsWith('#k=');
-$('pdone').onclick=()=>home();
+// Free covers 3 new copies a calendar month. Nothing already made is ever locked, and shops we promised no limit keep it.
+let held=null;
+const leave=()=>{if(held){const v=held;held=null;show(v);return}home()};$('pdone').onclick=leave;
+const use=()=>{const d=new Date,m=d.getFullYear()+'-'+(d.getMonth()+1),u=st.get('use',{});return u.m===m?u:{m,i:[]}};
+const allow=id=>{const u=use().i;return proOn()||!!st.get('free0')||!!G||u.includes(id)||u.length<3},spend=id=>{const u=use();if(!u.i.includes(id)){u.i.push(id);st.set('use',u)}};
+const gate=f=>()=>{if(allow(c.id))return f();hit('limit');held=cur;history.pushState({v:'pro'},'');proPage('lim')};
 
 // Each bill is a snapshot. A new total for the same name and currency replaces the previous balance.
 const bills=()=>ls('bills',[]);
