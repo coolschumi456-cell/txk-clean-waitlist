@@ -199,7 +199,7 @@ footer p+p{margin-top:6px}
 
 <script>
 const $=i=>document.getElementById(i),all=document.querySelectorAll('[data-n]');
-const hit=e=>{try{if(localStorage.shh_me||!/github\.io$/.test(location.hostname))return;fetch('https://abacus.jasoncameron.dev/hit/song-stats/'+e,{keepalive:true}).catch(()=>{})}catch(x){}};
+const hit=e=>{try{if(localStorage.shh_me||!/github\.io$/.test(location.hostname))return;const s=(location.search.match(/[?&]s=([a-z0-9]{2,12})(?=&|$)/)||[])[1];for(const k of s?[e,e+'-'+s]:[e])fetch('https://abacus.jasoncameron.dev/hit/song-stats/'+k,{keepalive:true}).catch(()=>{})}catch(x){}};
 const name=v=>{const t=v.trim()||'Margaret';all.forEach(x=>x.textContent=t)};
 let own=0;
 $('n0').oninput=()=>{name($('n0').value);if(!own)$('n1').value=$('n0').value.trim()};
@@ -213,7 +213,7 @@ $('f').onsubmit=async ev=>{ev.preventDefault();$('er').hidden=true;const v=i=>$(
   if(!v('from')&&bad('from','Who is it from?'))return;
   if(v('t1').length<8&&bad('t1','Give Homer at least one true thing to sing about.'))return;
   if(!/^\S+@\S+\.\S+$/.test(v('e'))&&bad('e','That email doesn’t look right. The words go there.'))return;
-  const note=['SONG US$95','for: '+v('n1')+(v('say')?' ('+v('say')+')':''),'from: '+v('from'),$('day').value,'1: '+v('t1'),'2: '+v('t2'),'3: '+v('t3'),document.querySelector('[name=m]:checked').value,'by: '+(v('by')||'no rush'),navigator.language].join(' | ').slice(0,3900);
+  const note=['SONG US$95','for: '+v('n1')+(v('say')?' ('+v('say')+')':''),'from: '+v('from'),$('day').value,'1: '+v('t1'),'2: '+v('t2'),'3: '+v('t3'),document.querySelector('[name=m]:checked').value,'by: '+(v('by')||'no rush'),navigator.language,location.search.slice(0,40)].join(' | ').slice(0,3900);
   $('b').disabled=true;$('b').textContent='Sending';
   try{await fetch('https://docs.google.com/forms/d/e/1FAIpQLSdroUQKXKg8J9RdhHYyRjs0lOPl7n-EFhFH5PiWV_qoHVcnfA/formResponse',{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.1620067060':'SONG','entry.1339270647':note,'entry.1760932335':v('e')})});hit('order');$('f').hidden=true;$('ok').hidden=false;$('ok').focus()}
   catch(x){bad('b','It didn’t send. Check your connection and press the button again.');$('b').disabled=false;$('b').textContent='Send it to Homer'}};
