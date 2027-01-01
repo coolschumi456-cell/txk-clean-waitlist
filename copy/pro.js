@@ -37,7 +37,7 @@ const proPage=msg=>{
   const b=E('button','b y',u('dn'));b.id='pgo';b.onclick=home;if(!pass.n)d.append(redeem());d.append(b);return}
  const b=E('button','b y',u(PAY?'buy':'notify'));b.id='buy';
  b.onclick=()=>{if(PAY){hit('buy');location.href=PAY;return}history.pushState({v:'about'},'',location.pathname+location.search);show('about');$('we').focus();$('wf').scrollIntoView()};
- d.append(E(msg?'p':'h2','',u('lead')),E('ul','',null,...['p1a','p2a','p3a'].map(k=>E('li','',u(k)))),E('p','price','US$97'),E('p','',u('year')),b,redeem())};
+ d.append(E(msg?'p':'h2','',u('lead')),E('ul','',null,...['p1a','p2a','p3a'].map(k=>E('li','',u(k)))),E('p','price','US$97'),E('p','',u('year')),E('p','fl',u('cov')),b,redeem())};
 const proRoute=async h=>{
  if(h==='#pro'){if(!proOn())hit('pro');proPage();return}
  history.replaceState(null,'',location.pathname+location.search);

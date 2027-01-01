@@ -8,7 +8,7 @@ const cm=l=>l==='zh'?'，':', ',dt=l=>l==='zh'?'。':'. ',low=s=>s?s[0].toUpperC
 const own={en:'English',es:'Español',pt:'Português',pl:'Polski',fr:'Français',de:'Deutsch',zh:'中文'};
 const V=['home','lis','chk','quo','pick','me','cust','voice','send','one','bv','imp','old','about','pro'];
 // two things to do here: price a whole job, or add an extra to one
-const M0=()=>st.get('m')||(W0||/[?&]s=(jobber|qbo|slip|while|price)/.test(location.search)?'x':'q');
+const M0=()=>st.get('m')||(W0||/[?&]s=(?!joist)/.test(location.search)?'x':'q');
 let M=M0(),fq=0,pre=null,lop=0;
 const show=v=>{cur=v;for(const x of V)$(x).hidden=x!==v;scrollTo(0,0);document.querySelector('meta[name=theme-color]').content=v==='cust'||v==='voice'?'#ffdc2e':'#ffffff'};
 const go=v=>{history.pushState({v},'');show(v)},home=()=>{if(canSay)speechSynthesis.cancel();if(/#r=/.test(location.hash)||proHash(location.hash))history.replaceState(null,'',location.pathname+location.search);pre=null;fq=0;M=M0();show('home');words()};
