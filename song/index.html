@@ -117,7 +117,7 @@ footer p+p{margin-top:6px}
       <h1>Homer sings a song about someone you love.</h1>
       <p>Tell him three true things about them. You get a film of Homer singing it at his microphone, with their name in the chorus.</p>
       <a class="go" href="#trip">Tell Homer about <span data-n>Margaret</span></a>
-      <small>US$95. You read the words first, and pay only if you like them.</small>
+      <small>US$45. You read the words first, and pay only if you like them.</small>
     </div>
     <div class="film" id="film"><video src="homer.mp4" poster="poster.jpg" playsinline preload="none"></video><button type="button" aria-label="Play the film"><span>Hear him sing (1:04)</span></button></div>
   </div>
@@ -149,7 +149,7 @@ footer p+p{margin-top:6px}
   <ol>
     <li><b>You fill in the sheet below.</b> Three true things. Small ones are best.</li>
     <li><b>Within a day you get the words by email.</b> Change a line, fix a name, ask for another go.</li>
-    <li><b>You like them, you pay US$95.</b> You don’t, you pay nothing.</li>
+    <li><b>You like them, you pay US$45.</b> You don’t, you pay nothing.</li>
     <li><b>Two days later the film and the song arrive.</b> If he sings a name wrong, he sings it again, free.</li>
   </ol>
 </div></section>
@@ -213,7 +213,7 @@ $('f').onsubmit=async ev=>{ev.preventDefault();$('er').hidden=true;const v=i=>$(
   if(!v('from')&&bad('from','Who is it from?'))return;
   if(v('t1').length<8&&bad('t1','Give Homer at least one true thing to sing about.'))return;
   if(!/^\S+@\S+\.\S+$/.test(v('e'))&&bad('e','That email doesn’t look right. The words go there.'))return;
-  const note=['SONG US$95','for: '+v('n1')+(v('say')?' ('+v('say')+')':''),'from: '+v('from'),$('day').value,'1: '+v('t1'),'2: '+v('t2'),'3: '+v('t3'),document.querySelector('[name=m]:checked').value,'by: '+(v('by')||'no rush'),navigator.language,location.search.slice(0,40)].join(' | ').slice(0,3900);
+  const note=['SONG US$45','for: '+v('n1')+(v('say')?' ('+v('say')+')':''),'from: '+v('from'),$('day').value,'1: '+v('t1'),'2: '+v('t2'),'3: '+v('t3'),document.querySelector('[name=m]:checked').value,'by: '+(v('by')||'no rush'),navigator.language,location.search.slice(0,40)].join(' | ').slice(0,3900);
   $('b').disabled=true;$('b').textContent='Sending';
   try{await fetch('https://docs.google.com/forms/d/e/1FAIpQLSdroUQKXKg8J9RdhHYyRjs0lOPl7n-EFhFH5PiWV_qoHVcnfA/formResponse',{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.1620067060':'SONG','entry.1339270647':note,'entry.1760932335':v('e')})});hit('order');$('f').hidden=true;$('ok').hidden=false;$('ok').focus()}
   catch(x){bad('b','It didn’t send. Check your connection and press the button again.');$('b').disabled=false;$('b').textContent='Send it to Homer'}};
