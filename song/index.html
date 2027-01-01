@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFB71B">
+<title>Homer Finch: a song with their name in it</title>
+<meta property="og:title" content="Homer sings a song about someone you love">
+<meta property="og:description" content="Tell him three true things about them. You read the words first, and pay only if you like them.">
+<meta property="og:image" content="https://coolschumi456-cell.github.io/txk-clean-waitlist/song/poster.jpg">
+<meta property="og:url" content="https://coolschumi456-cell.github.io/txk-clean-waitlist/song/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Tell Homer three true things about someone you love. He sings them a song, on film, with their name in the chorus.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap">
+<style>
+:root{--bus:#FFB71B;--rail:#17181A;--paper:#fff;--dusk:#1F3A4D;--stop:#BF2418;--soft:#F1F3F4;--line:#CDD2D5;--gut:max(20px,env(safe-area-inset-left,0px))}
+*,*::before{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.5 Overpass,"Helvetica Neue",Arial,sans-serif;color:var(--rail);background:var(--paper)}
+h1,h2{font-weight:900;letter-spacing:-.015em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(2.35rem,8.6vw,4.3rem)}
+h2{font-size:clamp(1.75rem,5.4vw,2.6rem)}
+p{text-wrap:pretty}
+.in{width:min(1060px,100%);margin:auto;padding-left:var(--gut);padding-right:max(20px,env(safe-area-inset-right,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--dusk);outline-offset:3px}
+
+/* the front of the bus */
+.bus{background:var(--bus);padding:calc(env(safe-area-inset-top,0px) + 18px) 0 34px;border-bottom:12px solid var(--rail)}
+.cap{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:26px}
+.lamp{width:22px;height:22px;border-radius:50%;border:4px solid var(--rail);background:#FFF1C9;flex:none}
+.lamp.r{background:var(--stop)}
+.sign{flex:0 1 560px;min-width:0;background:var(--rail);border-radius:12px;color:#fff;padding:10px 16px 12px;text-align:center}
+.sign label{display:block;font-size:.92rem;color:#FFD67A;line-height:1.3}
+.sign input{width:100%;border:0;border-bottom:2px dashed #6b6f74;border-radius:0;background:none;color:#fff;font-weight:800;font-size:clamp(1.9rem,8vw,3rem);line-height:1.1;letter-spacing:.02em;text-align:center;padding:2px 0;min-height:52px}
+.sign input::placeholder{color:#fff;opacity:1}
+.sign input:focus{outline:0;border-bottom-color:var(--bus)}
+.front{display:grid;gap:26px}
+.say p{margin-top:16px;max-width:33em;font-size:1.12rem}
+.go{display:inline-block;margin-top:24px;background:var(--rail);color:#fff;font-weight:800;font-size:1.12rem;text-decoration:none;border:0;border-radius:10px;padding:16px 22px 14px;cursor:pointer}
+.go:hover{background:#000}
+.say small{display:block;margin-top:12px;font-size:1rem}
+.film{position:relative;justify-self:center;width:min(300px,78vw);aspect-ratio:9/16;border:10px solid var(--rail);border-radius:26px;overflow:hidden;background:#000}
+.film video{width:100%;height:100%;object-fit:cover;display:block}
+.film button{position:absolute;inset:0;border:0;background:none;cursor:pointer;color:#fff}
+.film span{position:absolute;left:14px;right:14px;bottom:16px;background:var(--bus);color:var(--rail);border-radius:9px;font-weight:800;padding:11px 10px 9px}
+.film.on button{display:none}
+@media(min-width:800px){.front{grid-template-columns:1.25fr 1fr;align-items:center}.say small{margin-top:14px}}
+
+section{padding:58px 0}
+.what dl{margin-top:26px;border-top:3px solid var(--rail)}
+.what dl>div{display:grid;gap:2px;padding:16px 0;border-bottom:1px solid var(--line)}
+.what dt{font-weight:800;font-size:1.25rem}
+@media(min-width:800px){.what dl>div{grid-template-columns:1fr 1.6fr;gap:24px;align-items:baseline}}
+
+.words{background:var(--dusk);color:#fff}
+.pair{display:grid;gap:30px;margin-top:26px}
+.pair h3{font-size:1rem;font-weight:600;color:#FFD67A;margin-bottom:10px}
+.pair ul{list-style:none;padding:0}
+.pair li{padding:9px 0;border-top:1px solid #47637a}
+.verse{font-weight:800;font-size:clamp(1.05rem,4.7vw,1.5rem);line-height:1.38}
+.verse p+p{margin-top:16px}
+.verse b{color:var(--bus);font-weight:900}
+.words small{display:block;margin-top:26px;font-size:.98rem;color:#CFDCE5}
+@media(min-width:800px){.pair{grid-template-columns:1fr 1.25fr;gap:56px}}
+
+.how ol{list-style:none;counter-reset:s;padding:0;margin-top:24px;display:grid;gap:20px}
+.how li{counter-increment:s;padding-left:56px;position:relative;min-height:40px}
+.how li::before{content:counter(s);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--rail);color:var(--bus);font-weight:900;display:grid;place-items:center;padding-top:3px}
+.how b{font-weight:800}
+@media(min-width:800px){.how ol{grid-template-columns:1fr 1fr;gap:28px 48px}}
+
+.trip{background:var(--bus)}
+form{background:var(--paper);border:3px solid var(--rail);border-radius:16px;padding:22px 18px 24px;margin-top:26px;display:grid;gap:20px}
+form label,legend{font-weight:800;display:block;margin-bottom:6px;padding:0}
+form small{display:block;font-size:.97rem;color:#4b5157;margin:-2px 0 6px;font-weight:400}
+form input:not([type=radio]),form select,form textarea{width:100%;border:2px solid #7b8288;border-radius:9px;background:#fff;padding:12px 12px 10px;min-height:52px}
+form textarea{min-height:76px;resize:vertical;display:block}
+form textarea+textarea{margin-top:10px}
+fieldset{border:0;padding:0;min-width:0}
+.mood{display:flex;flex-wrap:wrap;gap:10px}
+.mood label{margin:0;font-weight:600;border:2px solid #7b8288;border-radius:9px;padding:11px 16px 9px;cursor:pointer}
+.mood input{position:absolute;opacity:0}
+.mood label:has(:checked){background:var(--rail);border-color:var(--rail);color:#fff}
+.mood label:has(:focus-visible){outline:3px solid var(--dusk);outline-offset:3px}
+.two{display:grid;gap:20px}
+@media(min-width:700px){form{padding:30px}.two{grid-template-columns:1fr 1fr}}
+form .go{margin:4px 0 0;width:100%}
+.err{color:var(--stop);font-weight:600}
+.done{background:var(--paper);border:3px solid var(--rail);border-radius:16px;padding:28px 22px;margin-top:26px}
+.done p{margin-top:10px;max-width:36em}
+.who{display:grid;gap:22px}
+.who img{width:100%;height:auto;max-width:340px;border-radius:14px;display:block}
+.who p{margin-top:14px;max-width:36em}
+@media(min-width:800px){.who{grid-template-columns:340px 1fr;gap:48px;align-items:center}}
+.ask{padding-top:0}
+.ask details{border-bottom:1px solid var(--line)}
+.ask details:first-of-type{border-top:3px solid var(--rail);margin-top:24px}
+.ask summary{font-weight:800;padding:16px 0 14px;cursor:pointer}
+.ask details p{padding:0 0 18px;max-width:38em}
+footer{background:var(--rail);color:#fff;padding:26px 0 calc(28px + env(safe-area-inset-bottom,0px));font-size:1rem}
+footer a{color:var(--bus)}
+footer p+p{margin-top:6px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="bus"><div class="in">
+  <div class="cap"><i class="lamp r"></i><i class="lamp"></i>
+    <div class="sign"><label for="n0">Tonight’s song is for</label><input id="n0" maxlength="16" placeholder="Margaret" autocomplete="off" autocapitalize="words" enterkeyhint="done" spellcheck="false"></div>
+  <i class="lamp"></i><i class="lamp r"></i></div>
+  <div class="front">
+    <div class="say">
+      <h1>Homer sings a song about someone you love.</h1>
+      <p>Tell him three true things about them. You get a film of Homer singing it at his microphone, with their name in the chorus.</p>
+      <a class="go" href="#trip">Tell Homer about <span data-n>Margaret</span></a>
+      <small>US$95. You read the words first, and pay only if you like them.</small>
+    </div>
+    <div class="film" id="film"><video src="homer.mp4" poster="poster.jpg" playsinline preload="none"></video><button type="button" aria-label="Play the film"><span>Hear him sing (1:04)</span></button></div>
+  </div>
+</div></header>
+
+<section class="what"><div class="in">
+  <h2>What lands in your inbox</h2>
+  <dl>
+    <div><dt>The film</dt><dd>About a minute of Homer singing it to camera. Upright, so it fills a phone when you send it.</dd></div>
+    <div><dt>The whole song</dt><dd>Two to three minutes, as an MP3. Play it in the car, at the party, at the service.</dd></div>
+    <div><dt>The words</dt><dd>On one page, ready to print and frame.</dd></div>
+  </dl>
+</div></section>
+
+<section class="words"><div class="in">
+  <h2>From three true things to a verse</h2>
+  <div class="pair">
+    <div><h3>What Walt told Homer</h3>
+      <ul><li>She burns the toast every Sunday and serves it anyway.</li><li>She learned to drive at 52.</li><li>She hums when she thinks nobody’s home.</li></ul></div>
+    <div class="verse"><h3>What Homer sang back</h3>
+      <p>The smoke alarm’s singing,<br>it’s Sunday again,<br>and you put down that plate like a prize.<br>Forty-one years<br>I’ve been scraping the toast<br>just to sit here and look in your eyes.</p>
+      <p>So hum it, <b data-n>Margaret</b>, hum it again,<br>the one you think nobody hears.<br>I’m out in the hall<br>with my hat in my hand,<br>where I’ve stood for the last forty years.</p></div>
+  </div>
+  <small>Walt and his toast are an example we wrote, so you can see how it works.</small>
+</div></section>
+
+<section class="how"><div class="in">
+  <h2>How it goes</h2>
+  <ol>
+    <li><b>You fill in the sheet below.</b> Three true things. Small ones are best.</li>
+    <li><b>Within a day you get the words by email.</b> Change a line, fix a name, ask for another go.</li>
+    <li><b>You like them, you pay US$95.</b> You don’t, you pay nothing.</li>
+    <li><b>Two days later the film and the song arrive.</b> If he sings a name wrong, he sings it again, free.</li>
+  </ol>
+</div></section>
+
+<section class="trip" id="trip"><div class="in">
+  <h2>Tell Homer about <span data-n>Margaret</span></h2>
+  <form id="f" novalidate>
+    <div class="two">
+      <div><label for="n1">Their name</label><small>The way he should sing it.</small><input id="n1" maxlength="40" autocomplete="off" required></div>
+      <div><label for="say">How do you say it?</label><small>Only if people get it wrong.</small><input id="say" maxlength="60" autocomplete="off" placeholder="Siobhan: shi-VAWN"></div>
+    </div>
+    <div class="two">
+      <div><label for="from">Who is it from?</label><input id="from" maxlength="60" autocomplete="off" placeholder="Walt, her husband" required></div>
+      <div><label for="day">What’s the day?</label><select id="day"><option>Just because</option><option>Birthday</option><option>Anniversary</option><option>Valentine’s Day</option><option>Wedding</option><option>Mother’s Day</option><option>Father’s Day</option><option>Retirement</option><option>In memory of them</option></select></div>
+    </div>
+    <div><label for="t1">Three true things about them</label><small>A habit, a place, something they always say.</small>
+      <textarea id="t1" maxlength="300" placeholder="He waves at every train." required></textarea>
+      <textarea id="t2" maxlength="300" placeholder="He proposed in a parking lot, in the rain." aria-label="Second true thing"></textarea>
+      <textarea id="t3" maxlength="300" placeholder="He still keeps my mother’s coat by the door." aria-label="Third true thing"></textarea></div>
+    <fieldset><legend>Should it make them laugh or cry?</legend><div class="mood"><label><input type="radio" name="m" value="Laugh">Laugh</label><label><input type="radio" name="m" value="Cry">Cry</label><label><input type="radio" name="m" value="A bit of both" checked>A bit of both</label></div></fieldset>
+    <div class="two">
+      <div><label for="by">When do you need it?</label><small>Leave it empty if there’s no rush.</small><input id="by" type="date"></div>
+      <div><label for="e">Your email</label><small>The words go here.</small><input id="e" type="email" autocomplete="email" inputmode="email" required></div>
+    </div>
+    <p class="err" id="er" role="alert" hidden></p>
+    <button class="go" id="b">Send it to Homer</button>
+  </form>
+  <div class="done" id="ok" hidden tabindex="-1"><h2>Homer has it.</h2><p>The words for <b data-n>Margaret</b> will be in your inbox within a day. Nothing to pay until you’ve read them.</p><p>No email by then? Look in spam, or write to <b>coolschumi456@gmail.com</b>.</p></div>
+</div></section>
+
+<section class="who in"><img src="homer.jpg" alt="Homer Finch at his microphone" width="540" height="675">
+  <div><h2>Who’s Homer?</h2>
+  <p>He’s 71. He drove a school bus for 38 years, and most nights he sings at his kitchen window with the light on.</p>
+  <p>He’s also made up. Homer is a virtual singer: we write the words, and his face and voice are made on a computer. The true part is the one you tell him.</p></div>
+</section>
+
+<section class="ask"><div class="in">
+  <h2>People ask</h2>
+  <details><summary>Can it be for someone who has died?</summary><p>Yes. Pick “In memory of them” and tell Homer how you’d like them remembered. He keeps it gentle.</p></details>
+  <details><summary>Will it be ready for Valentine’s Day?</summary><p>Yes, if the sheet reaches us by February 10.</p></details>
+  <details><summary>Can I post it?</summary><p>Yes. It’s yours to keep, play and share.</p></details>
+  <details><summary>What won’t he sing?</summary><p>Anything that makes fun of someone, anything in a famous singer’s voice, and other people’s songs.</p></details>
+  <details><summary>What happens to what I write?</summary><p>We use it to write your song and to answer you. We don’t publish your song or your story unless you say so.</p></details>
+</div></section>
+
+<footer><div class="in"><p>Homer Finch is made by one independent creator and a computer.</p><p>coolschumi456@gmail.com, <a href="../privacy/">privacy</a></p></div></footer>
+
+<script>
+const $=i=>document.getElementById(i),all=document.querySelectorAll('[data-n]');
+const hit=e=>{try{if(localStorage.shh_me||!/github\.io$/.test(location.hostname))return;fetch('https://abacus.jasoncameron.dev/hit/song-stats/'+e,{keepalive:true}).catch(()=>{})}catch(x){}};
+const name=v=>{const t=v.trim()||'Margaret';all.forEach(x=>x.textContent=t)};
+let own=0;
+$('n0').oninput=()=>{name($('n0').value);if(!own)$('n1').value=$('n0').value.trim()};
+$('n1').oninput=()=>{own=1;name($('n1').value)};
+$('film').querySelector('button').onclick=()=>{const v=$('film').querySelector('video');$('film').classList.add('on');v.controls=true;v.play().catch(()=>{});hit('play')};
+const q=new URLSearchParams(location.search).get('for');if(q){$('n0').value=q.slice(0,16);$('n0').oninput()}
+$('by').min=new Date(Date.now()+2*864e5).toISOString().slice(0,10);
+const bad=(i,t)=>{$('er').textContent=t;$('er').hidden=false;$(i).focus();return true};
+$('f').onsubmit=async ev=>{ev.preventDefault();$('er').hidden=true;const v=i=>$(i).value.trim();
+  if(!v('n1')&&bad('n1','Who is the song for? Homer needs a name.'))return;
+  if(!v('from')&&bad('from','Who is it from?'))return;
+  if(v('t1').length<8&&bad('t1','Give Homer at least one true thing to sing about.'))return;
+  if(!/^\S+@\S+\.\S+$/.test(v('e'))&&bad('e','That email doesn’t look right. The words go there.'))return;
+  const note=['SONG US$95','for: '+v('n1')+(v('say')?' ('+v('say')+')':''),'from: '+v('from'),$('day').value,'1: '+v('t1'),'2: '+v('t2'),'3: '+v('t3'),document.querySelector('[name=m]:checked').value,'by: '+(v('by')||'no rush'),navigator.language].join(' | ').slice(0,3900);
+  $('b').disabled=true;$('b').textContent='Sending';
+  try{await fetch('https://docs.google.com/forms/d/e/1FAIpQLSdroUQKXKg8J9RdhHYyRjs0lOPl7n-EFhFH5PiWV_qoHVcnfA/formResponse',{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.1620067060':'SONG','entry.1339270647':note,'entry.1760932335':v('e')})});hit('order');$('f').hidden=true;$('ok').hidden=false;$('ok').focus()}
+  catch(x){bad('b','It didn’t send. Check your connection and press the button again.');$('b').disabled=false;$('b').textContent='Send it to Homer'}};
+hit('open');
+</script>
+</body>
+</html>
