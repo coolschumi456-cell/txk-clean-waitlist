@@ -61,6 +61,7 @@ body:not(.p) #logo{text-align:left;left:4.5vw;right:auto;top:5vh;font-size:min(1
 #load{position:fixed;inset:0;background:#2b1d52;display:grid;place-items:center;z-index:20;transition:opacity .35s}#load.off{opacity:0;pointer-events:none}#load i{width:64px;height:64px;border-radius:50%;border:16px solid #ff6aa9;box-shadow:0 0 0 5px #e9a552;animation:sp .9s linear infinite;border-right-color:#ff9cc6}@keyframes sp{to{transform:rotate(1turn)}}#msg{position:fixed;left:8vw;right:8vw;top:42%;z-index:30;text-align:center;color:#fff;font-size:22px;display:none}#msg.on{display:block}
 @media(max-width:385px){.chip{padding:0 8px;font-size:18px;gap:5px}#cof i{font-size:15px}.ic{width:42px}#tools{gap:6px}#hud .row{gap:6px}}
 @media(prefers-reduced-motion:reduce){#logo span,#logo .l1,#logo .l2,.go{animation:none}}
+@media(orientation:portrait) and (min-aspect-ratio:54/100){#logo{font-size:min(18.4vw,10.4vh);top:calc(var(--st) + 56px)}#logo.zh{top:calc(var(--st) + 68px)}#sub{font-size:12.5px}#dock{gap:6px}#fbest{margin-top:.15em}#dots{display:none}}
 </style></head><body class="p">
 <canvas id="c"></canvas>
 <div id="ui">
