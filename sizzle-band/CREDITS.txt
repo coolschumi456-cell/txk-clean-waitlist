@@ -1,0 +1,41 @@
+《一串千金》 Sizzle Band
+
+音樂與譜面
+
+Scott Joplin  ·  The Entertainer
+John Stark & Son，1902 年初版。由主題弱起進入，取 A 段與 B 段樂句。
+https://www.loc.gov/item/2023864238/
+
+Georges Bizet  ·  Habanera，選自《卡門》第一幕
+Choudens Père et Fils，1875 年聲樂譜，A.C. 3082，第 49 頁。取獨唱開頭八小節。
+https://imslp.org/wiki/Special:ReverseLookup/108884
+
+Edvard Grieg  ·  In the Hall of the Mountain King，選自《皮爾金》第一組曲，作品 46 第 4 曲
+作曲家鋼琴版，Alexander Pero 編訂，The University Society，1918 年，版號 1136-4-CB。
+https://imslp.org/wiki/Special:ReverseLookup/581
+
+以上公版樂句依遊戲分段，調整音域與時值，另寫伴奏與打擊樂。
+
+樂器實錄與取樣授權
+
+Salamander Grand Piano by Alexander Holm, via Tonejs/audio. CC BY 3.0.
+https://github.com/Tonejs/audio/tree/master/salamander
+https://creativecommons.org/licenses/by/3.0/
+Piano samples were trimmed, resampled, repitched, filtered, sequenced and mixed for this game.
+
+VSCO 2 Community Edition by Versilian Studios / Sam Gossner. CC0 1.0.
+https://github.com/sgossner/VSCO-2-CE
+https://creativecommons.org/publicdomain/zero/1.0/
+Double bass, cello, clarinet, trumpet and percussion samples were edited, tuned and layered.
+VSCO 1 Percussion recordings by Sam Gossner and Simon Dalzell, edited by Elan Hickler / Soundemote.
+
+廚房節奏用實錄打擊樂擬音。木棒與金屬短擊模擬夾子，鑼鈸模擬鍋蓋，
+裂鼓與木棒模擬砧板，悶音大鼓疊鑼模擬鐵桶，鈸聲尾韻剪接成熱油滋聲。
+
+第二版翻串音效另採用 spanrucker 在英國布里斯托 Poco 餐廳錄製的鐵板煎香腸與甜椒聲。
+“sizzling peppers sausages hot plate restaurant” by spanrucker, Freesound #272233, CC0 1.0.
+https://freesound.org/people/spanrucker/sounds/272233/
+https://creativecommons.org/publicdomain/zero/1.0/
+原錄音 14.210–16.510 秒的 44.1 kHz 單聲道節錄（freesound-272233.wav）取自
+https://github.com/hridaya423/silkreel/blob/bf3bcecf127717257fabdc6de8034cda871eefea/packages/render-api/assets/sound/CREDITS.md
+使用節錄中 0.310–0.515 秒，重取樣至 48 kHz，濾波、淡入淡出、調整音量，分為 Perfect 與 Good 兩種亮度。
