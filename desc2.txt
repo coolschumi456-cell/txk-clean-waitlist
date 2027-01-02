@@ -1,0 +1,43 @@
+I took my landlord's arms and legs. He gets 12 seconds to touch a donut. The closest ones have kids, and every kid is a copy with mistakes. When enough of them can do it, it's the donut's turn to evolve.
+
+🎮 PLAY AS THE FOOD: breed your own lunch and outrun the landlord. Free, in your browser, no download:
+Grow Legs → https://coolschumi456-cell.github.io/txk-clean-waitlist/grow-legs/?s=film2
+
+▶ The first experiment (5 foods, 300 generations) → https://youtu.be/D9VjUEgbTNE
+
+More games with the same landlord:
+Stall Street → https://coolschumi456-cell.github.io/txk-clean-waitlist/stall-street/
+Sizzle Band → https://coolschumi456-cell.github.io/txk-clean-waitlist/sizzle-band/
+Decaf for the Landlord, extras for Grow Legs ($2.99) → https://coolschumi.gumroad.com/l/decaf
+Full Stall Street ($3.75) → https://coolschumi.gumroad.com/l/stallstreet
+
+0:00 My landlord has no legs
+0:21 He discovers falling
+0:45 The donut grows legs too
+1:09 He stops chasing
+1:38 The donut gets stuck
+1:58 One leg, 5 cm too long
+2:33 300 generations to win it back
+2:50 The donut that got away
+3:18 I gave him his legs back
+
+HOW IT WORKS
+Nobody animated the chasing. It comes from a physics simulation.
+• 100 landlords and 100 donuts. Both sides start with no limbs
+• The donut starts 3 meters ahead. The landlord gets 12 seconds
+• One side evolves at a time, against the best one from the other side
+• When 25 out of 100 can do it, it's the other side's turn
+• Stuck for 300 generations and you lose
+• This run went 11 rounds and 646 generations
+• A body can change limbs, lengths, angles and timing. Nothing is told how to walk
+• The last test is separate: 300 generations of landlords chasing the donut that won my first video. 30,000 tries, zero catches
+• The part where he gets his old legs back is a joke, not a simulation
+
+Made with MuJoCo and three.js.
+Music: In the Hall of the Mountain King (Grieg), The Entertainer (Joplin) and Habanera (Bizet), arranged from public-domain scores, plus original music by Perpetual.
+Piano: Salamander Grand Piano by Alexander Holm, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ (samples edited).
+Instruments: VSCO 2 Community Edition by Versilian Studios, CC0. Sound effects: Mixkit.
+
+Who should chase the donut next?
+
+#evolution #simulation #animation
