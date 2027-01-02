@@ -1,0 +1,33 @@
+GROW LEGS
+A free browser game by Stall Street (Perpetual).
+https://www.youtube.com/@StallStreet
+
+MUSIC
+In the Hall of the Mountain King, Edvard Grieg (Peer Gynt Suite No. 1, 1918 edition, public domain)
+The Entertainer, Scott Joplin (1902, public domain)
+Arranged and performed with real instrument recordings:
+  Salamander Grand Piano by Alexander Holm, via Tonejs/audio. CC BY 3.0
+  https://github.com/Tonejs/audio/tree/master/salamander
+  https://creativecommons.org/licenses/by/3.0/
+  (samples trimmed, repitched, sequenced and mixed for this game)
+  VSCO 2 Community Edition by Versilian Studios / Sam Gossner. CC0 1.0
+  https://github.com/sgossner/VSCO-2-CE
+
+SOUND EFFECTS
+Selected recordings from Mixkit, used under the Mixkit Sound Effects Free License.
+https://mixkit.co/license/
+
+PHYSICS
+MuJoCo 4.2.0, Copyright DeepMind Technologies Limited. Apache License 2.0
+https://github.com/google-deepmind/mujoco
+http://www.apache.org/licenses/LICENSE-2.0
+
+3D
+three.js, Copyright three.js authors. MIT License
+https://github.com/mrdoob/three.js
+
+FONTS
+Fredoka and Lilita One. SIL Open Font License 1.1
+https://openfontlicense.org
+
+Made with the help of AI tools.
