@@ -361,6 +361,7 @@ class Round {
     this.stayAt=Array(5).fill(-100);this.bite=Array(5).fill(-100);
     this.nextMeal=0;this.flare=-100;this.bolt=null;
     this.weight=[0,0,0];
+    this.guide=false;this.guideDone=false;
   }
   get accuracy(){return this.points/Math.max(1,this.marked*10)}
   get stars(){return [70,85,95].filter(p=>this.points*10>=p*this.notes.length).length}
@@ -406,6 +407,10 @@ class Round {
     n.done=true;const s=this.scores[n.part],p=[0,6,10][g];
     s.marked++;s.points+=p;this.marked++;this.points+=p;
     this.combo=g?this.combo+1:0;
+    if(this.chart.id==='entertainer'&&n.part===0&&!this.guideDone){
+      if(!g&&s.marked<=4)this.guide=true;
+      if(this.guide&&this.combo>=3){this.guide=false;this.guideDone=true}
+    }
     if(g===2)this.perfect++;
     this.best=Math.max(this.best,this.combo);
     if(this.combo===[25,50,100][this.level]){this.level++;this.flare=t}
@@ -460,6 +465,7 @@ class Round {
     while(this.parts<5&&sections[this.parts].to<=t){
       const i=this.parts,s=this.scores[i];
       if(s.marked<s.count)break;
+      this.guide=false;
       this.audio.stem(i,s.count>0&&s.points>=s.count*7);this.parts++;
     }
   }
@@ -622,7 +628,7 @@ function head(i,x,y,d,on){
  if(a)C.drawImage(a,a.width*.245,a.height*(a.width>300?.14:.045),a.width*.51,a.height*.51,x-d*.43,y-d*.43,d*.86,d*.86);
  if(!on)rect(x-d/2,y-d/2,d,d,'#241c2b66');C.restore()
 }
-function menu(beat=0){
+function menu(beat=0,elapsed=0){
  const h=H*(P?.427:.565),phase=beat%1;
  if(!base){
    base=layer(W,H);C=base.getContext('2d');street(h);wood(h);C=ctx;
@@ -652,6 +658,9 @@ function menu(beat=0){
  for(let i=0;i<3;i++){
    const x=mid+(P?0:(i-1)*(w+gap)),y=P?h+gap+ch*.5+(ch+gap)*i:h+ch*.5+H*.065;
    const b=y-ch*.5,sk=Math.min(w*(P?.33:.52),ch*1.21);
+   const hint=i===0&&firstVisit;
+   const zoom=hint&&!lowMotion.matches?1+.0125*(1-Math.cos(elapsed*Math.PI/1.2)):1;
+   if(hint){C.save();C.translate(x,y);C.scale(zoom,zoom);C.translate(-x,-y)}
    stamp('card'+i,x,y-sk*.162,w+4,ch+sk*.34,()=>{
      art('panel',x,y,w,ch);
      const ax=x;
@@ -669,7 +678,14 @@ function menu(beat=0){
      rect(x-span*1.14,v-u*.37,S,u*.74,'#bd8457');
      for(let j=0;j<5;j++)head(j,x+span*(j-.49),v,u,mask&(1<<j))
    });
-   zone(x,y,w,ch,()=>start(i),titles[i])
+   if(hint){
+     const r=Math.min(ch*.137,(P?16:19)*S);
+     C.translate(x+w*.383,b+ch*(P?.38:.25)-r-3*S);
+     C.scale(r,r);
+     path([0,0,-.8,-.84,-.32,-.84,-.32,-1.73,.32,-1.73,.32,-.84,.8,-.84],gold);
+     C.closePath();C.lineWidth=.18;C.strokeStyle=ink;C.stroke();C.restore()
+   }
+   zone(x,y,w*zoom,ch*zoom,()=>start(i),titles[i])
  }
  button(mid,H-bh*.5-10*S,(P?159:200)*S,bh,fix,calibrate,'cream',true)
 }
@@ -695,7 +711,7 @@ function summary(elapsed=2){
    const who=tr(kept+' of 5 stayed',kept===5?'五位都留下來了':kept+' 位留下來了');
    label(who,mid,y-h*.182,(P?27:33)*S,ink,w*.86);
    for(let i=0;i<5;i++)head(i,mid+(i-2)*d*1.17,y-h*.055,d,g.stayed[i]);
-   const texts=[tr('Accuracy','準確率'),'Perfect',tr('Best streak','最長連續')];
+   const texts=[tr('Accuracy','準確率'),tr('Perfect','完美'),tr('Best streak','最長連續')];
    const values=[percent(g.accuracy),g.perfect,g.best];
    for(let i=0;i<3;i++){
     let x=mid+(i-1)*w*.285;
@@ -721,6 +737,7 @@ function summary(elapsed=2){
  }
  button(mid-w*.204,y+h*.338,w*.361,h*.145,songs,home);
  button(mid+w*.204,y+h*.338,w*.361,h*.145,tr('Again','再來'),()=>start(selection),'yel')
+ if(reveal<1)buttons.length=0
 }
 const percent=v=>+(v*100).toFixed(1)+'%';
 function pauseView(){
@@ -861,10 +878,17 @@ function landlord(a,t,p){
  const stomp=motion&&g.beat>=4&&!shock,leg=1+(g.beat%2);
  const pose=dance?'joy_'+(motion?leg:1):shock?'shock_0':'mad_'+(stomp?leg:0);
  const key='lord_'+pose,y=a.y-d*(.45+.21*jumping);
+ const heel=x+(leg===1?-.118:.118)*d;
+ if(stomp){
+   // Transfer weight to the planted foot, then straighten for the next beat.
+   C.save();C.translate(heel,a.y);
+   C.rotate((leg===1?-1:1)*Math.PI/90*Math.cos(p*Math.PI/2));
+   C.translate(-heel,-a.y)
+ }
  stamp(key,x,y,d,d,()=>art(key,x,y,d,d));
+ if(stomp)C.restore();
  const strike=foot(t);
  if(strike){
-   const heel=x+(leg===1?-.118:.118)*d;
    for(let sign of [-1,1]){
     const u=heel+sign*d*.081;
     path([u,a.y-d*.014,u+sign*d*.071,a.y-d*.069],gold,3*S);
@@ -883,12 +907,22 @@ function hungryBubble(a,t,i){
  const x=Math.min(W-s*.59,a.x+a.d*.295),y=a.y-a.d*(P?.985:.877);
  tilt('hungry',x,y,width,width*.75,.18*wiggle)
 }
-function musician(i,a,t,v){
+function musician(i,a,t,v,sway){
  const g=game,{x,d}=a,solo=g.parts===i,playing=solo||g.stayed[i],motion=!lowMotion.matches;
  const dt=t-g.bite[i],bite=motion&&dt>=0&&dt<.155?Math.sin(Math.PI*dt/.155):0;
  const size=d*(solo?1.108:1)*(1+.08*bite);
  const y=a.y+(solo?6*S:0)-(motion&&playing?v*d*.044:0);
- a.mouth=y-size*.451;
+ const seat=y-size*.07;
+ let angle=playing?sway:0;
+ // On a downshifted canvas the arc between adjacent cached poses is less
+ // than a pixel. Limit the cache to the current size and playing pose pair.
+ const reuse=slow&&dpr===1&&playing&&motion&&!bite&&size<=240;
+ if(reuse){
+   const limit=bandSway(0,g.stayed.filter(Boolean).length);
+   angle=clamp(Math.round(angle*720/Math.PI)*Math.PI/720,-limit,limit)
+ }
+ a.mouth=seat-size*.381*Math.cos(angle);
+ a.mouthX=x+size*.381*Math.sin(angle);
  if(playing){
    const lit=g.stayed[i],r=size*(solo?.42:.36),b=a.y-3*S;
    ellipse(x,b,r,r*.123,lit?'#24df87':'#ffbe36',lit?'#bbffc4':cream,2.5*S);
@@ -897,7 +931,20 @@ function musician(i,a,t,v){
  const frame=playing?1+(motion?g.beat%2:0):0;
  const key='m_'+inst[i]+'_'+frame;
  const draw=()=>art(key,x,y-size/2,size,size);
- if(bite)draw();else stamp(key+solo,x,y-size/2,size,size,draw);
+ if(reuse){
+   if(a.cachedSize!==size){a.poses=[null,new Map(),new Map()];a.cachedSize=size}
+   const poses=a.poses[frame],side=Math.ceil(size*1.12);
+   if(!poses.has(angle)){
+     const tile=surface(side,side),c=tile.getContext('2d');
+     c.translate(side/2,side/2+size*.43);c.rotate(angle);
+     c.drawImage(sprites[key],-size/2,-size*.93,size,size);poses.set(angle,tile)
+   }
+   blit(poses.get(angle),x-side/2,y-(size+side)/2)
+ }else{
+   if(angle){C.save();C.translate(x,seat);C.rotate(angle);C.translate(-x,-seat)}
+   if(bite)draw();else stamp(key+solo,x,y-size/2,size,size,draw);
+   if(angle)C.restore()
+ }
  const ago=t-g.sweat[i];
  if(ago>=0&&ago<.5){
    const tx=x+size*.286,ty=y-size*(.8-.4*ago),z=size*.047;
@@ -965,15 +1012,19 @@ function stageSign(t){
    pop(msg,mid,y,w*bump,h*bump,color)
  }
 }
+function bandSway(beat,count){
+ return lowMotion.matches?0:Math.cos(Math.PI*beat)*(2.2+1.3*count/5)*Math.PI/180
+}
 function stage(t,p,v){
  const g=game,count=g.stayed.filter(Boolean).length;
+ const sway=bandSway(g.beat+p,count);
  streetLights(t,count);
  if(count===5)fireworks(t);
  if(count)audience(count,g.beat);
  for(let i=0;i<band.length;i++){
    const a=band[i];
    ellipse(a.x,a.y-3*S,a.d*.39,6*S,'#2c142b88');
-   if(i===5)landlord(a,t,p);else musician(i,a,t,v)
+   if(i===5)landlord(a,t,p);else musician(i,a,t,v,sway)
  }
  if(mode==='result'){
    // A fast final beat may be shorter than the flip and the flight together.
@@ -1015,7 +1066,7 @@ function feed(t){
    const a=band[f.target],elapsed=t-f.t-.28;
    if(!a||elapsed<0)continue;
    if(elapsed<.3){
-     const u=elapsed/.3,lane=f.n.lane,start=laneX(lane),dx=a.x-start,dy=hitY-a.mouth;
+     const u=elapsed/.3,lane=f.n.lane,start=laneX(lane),dx=a.mouthX-start,dy=hitY-a.mouth;
      const bend=lowMotion.matches?0:-Math.sign(dx||1)*L*.29;
      const posX=q=>start+dx*q+bend*4*q*(1-q);
      const posY=q=>hitY-dy*q-(lowMotion.matches?0:dy*1.09*q*(1-q));
@@ -1030,7 +1081,7 @@ function feed(t){
      const q=(elapsed-.3)/.3;
      for(let j=0;j<5;j++){
        const theta=j*1.257+.34;
-       const x=a.x+Math.cos(theta)*q*a.d*.31;
+       const x=a.mouthX+Math.cos(theta)*q*a.d*.31;
        const y=a.mouth+a.d*q*(.23*Math.sin(theta)+.33*q-.21),r=a.d*(.022+.006*(j%2))*(1-q*q);
        ellipse(x,y,r,r*.78,j%2?'#ffb230':'#fff1ac','#ad411a',r*.31)
      }
@@ -1046,6 +1097,12 @@ function buildBase(){
  rect(left-rw,topY,L*3+2*rw,H-topY,'#24142a',5*S,ink,rw*.58);
  const ch=Math.ceil(hitY+padH*.275-topY);
  function cache(k,w,h){
+   if(P&&k!=='line'){
+     // Repeat whole 270 × 540 tiles in device pixels, clipping only the last.
+     const s=surface(Math.round(w*dpr),h*dpr),c=s.getContext('2d'),step=2*s.width;
+     for(let y=0;y<s.height;y+=step)c.drawImage(sprites[k],0,y,s.width,step);
+     return s
+   }
    const s=layer(w,h);s.getContext('2d').drawImage(sprites[k],0,0,w,h);return s
  }
  const coals=cache('coal',L,ch),heated=cache('coal_hot',L,ch);
@@ -1124,9 +1181,12 @@ function controls(t,v){
   const pad=()=>{
    art('pad',x,y,w,h);
    rect(x-w*.33,y-h*.41,w*.66,h*.075,accent[k],h*.05);
-   label('JKL'[k],x,y-h*.027,h*.555,cream,w*.7,3*S)
+   if(touchPads){
+    const size=Math.min(w*.81,h*1.38);
+    art('sk_'+food[k]+'_done',x,y-h*.018,size,size*.45)
+   }else label('JKL'[k],x,y-h*.027,h*.555,cream,w*.7,3*S)
   };
-  if(scale===0)stamp('pad'+k,x,y,w+2,h+2,pad);else pad();
+  if(scale===0)stamp('pad'+k+touchPads,x,y,w+2,h+2,pad);else pad();
   if(dy)C.restore()
  }
  for(let i=0;i<4;i++)glint(mid+(i-1.5)*L,hitY,(9+4*v)*S,cream)
@@ -1175,6 +1235,11 @@ function notes(t){
     C.restore()
   }
   if(!n.len){
+    if(g.guide&&i===g.first&&n.part===0&&d>=0){
+      const r=L*.46*(1+(lowMotion.matches?0:1.2*clamp(d/.8)));
+      ellipse(x,y,r,r,'#ffde4920',ink,7*S);
+      ellipse(x,y,r,r,'transparent','#fff595',4*S)
+    }
     skew(n,y,'raw');
     if(heat>0){C.globalAlpha=heat;skew(n,y,'done');C.globalAlpha=1}
   }else{
@@ -1203,8 +1268,11 @@ function notes(t){
       const y=hitY+L*(.048+(lowMotion.matches?0:1.7*a*a));
       C.globalAlpha=clamp(1-a/.47);
       if(n.len){
-       const height=Math.max(L*.32,(n.end-at)*(hitY-topY)/n.flight);
-       C.save();C.filter='brightness(22%)';longSkewer(n,y,height,true);C.restore()
+       // Keep the original segment sizes and expose only the unbrushed tail.
+       const speed=(hitY-topY)/n.flight;
+       C.save();C.beginPath();C.rect(x-L/2,topY,L,y-topY+L*.063);C.clip();
+       C.filter='brightness(22%)';
+       longSkewer(n,y+(at-n.at)*speed+L*.115,n.len*speed+L*.23,true);C.restore()
       }else skew(n,y,'burn');
       if(!lowMotion.matches)for(let j=0;j<4;j++)ellipse(x+Math.sin(a*6+j)*L*.18,y-(a*.76+j*.037)*L,L*(.043+.085*a),L*.06,'#b6b0b78a');
       C.globalAlpha=1
@@ -1307,6 +1375,8 @@ const pressed=new Map();
 function read(key){try{return Number(localStorage.getItem('sizzle.'+key))||0}catch{return 0}}
 function save(key,value){try{localStorage.setItem('sizzle.'+key,String(value))}catch{}}
 seen=read('tips');correction=clamp(read('offset'),-.20,.20);
+let firstVisit=!seen&&!read('played')&&!ids.some(id=>read(id+'.points')),homeStart=0;
+let touchPads=matchMedia('(hover:none)').matches,inputChosen=false,learnedGuide=!!read('guide');
 function switchTo(m){
  mode=m;hover=focus=-1;buttons.length=0;pressed.clear();
  canvas.style.cursor='default';base=null;stamps.clear();frames.length=0;queue()
@@ -1315,6 +1385,7 @@ function queue(){if(!request)request=requestAnimationFrame(paint)}
 function fail(e){console.error(e);loadingError=true;switchTo('error')}
 function home(){
  token++;engine?.stop();game=null;tip=null;switchTo('home');
+ homeStart=performance.now();
  if(engine)preview()
 }
 function audio(){
@@ -1337,6 +1408,8 @@ async function start(i){
   const [chart]=await Promise.all([engine.load(ids[i]),loadArt(playArt())]);
   if(job!==token)return;
   game=new Round(chart,engine);
+  game.guideDone=learnedGuide;
+  if(firstVisit){firstVisit=false;save('played',1)}
   engine.start();switchTo('play');buildBase();
   if(document.hidden)pause()
  }catch(e){if(job===token)fail(e)}
@@ -1420,8 +1493,8 @@ function paint(ts){
  else if(mode==='cal'){tune(engine.time());queue()}
  else if(mode==='fixed')tune(-1);
  else if(mode==='home'){
-   menu(engine?.previewPhase()||0);
-   if(engine?.previewStart!=null&&!lowMotion.matches)queue()
+   menu(engine?.previewPhase()||0,Math.max(0,ts-homeStart)/1000);
+   if((firstVisit||engine?.previewStart!=null)&&!lowMotion.matches)queue()
  }
  else{
   rect(0,0,W,H,ink);
@@ -1442,6 +1515,7 @@ function hit(k,id,stamp){
  pressed.set(id,k);
  const t=engine.time(stamp);
  if(game.down(k,t)&&!lowMotion.matches&&navigator.vibrate&&navigator.maxTouchPoints)navigator.vibrate(10);
+ if(game.guideDone&&!learnedGuide){learnedGuide=true;save('guide',1)}
  // Paint now, including the first white-line frame even on slow displays.
  if(mode==='play'&&base){buttons.length=0;drawPlay(engine.time())}
 }
@@ -1452,6 +1526,7 @@ function release(id,stamp){
 }
 const keys={KeyJ:0,KeyK:1,KeyL:2,ArrowLeft:0,ArrowDown:1,ArrowRight:2};
 addEventListener('keydown',e=>{
+ inputChosen=true;touchPads=false;
  if(e.metaKey||e.ctrlKey||e.altKey)return;
  const k=keys[e.code];
  if(k!=null||['Space','Enter','Escape','Tab','ArrowUp'].includes(e.code))e.preventDefault();
@@ -1479,6 +1554,8 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>release(e.code,e.timeStamp));
 canvas.addEventListener('pointerdown',e=>{
  e.preventDefault();if(e.button>0)return;
+ if(!inputChosen&&e.pointerType==='touch')touchPads=true;
+ inputChosen=true;
  const k=locate(e);
  if(k>=0){buttons[k].act(e.timeStamp);return}
  if(mode==='home'){preview();return}
